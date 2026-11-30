@@ -32,6 +32,7 @@ const mensajePrestamos = document.getElementById("mensaje-prestamos");
 const selectorEjemplarPrestamo = document.getElementById("prestamo-ejemplar");
 const selectorLectorPrestamo = document.getElementById("prestamo-lector");
 let prestamosCargados = [];
+let prestamoSeleccionadoParaDevolucion = null;
 
 
 //referencias a multas
@@ -375,8 +376,33 @@ function mostrarLibros(libros) {
     libros.forEach((libro) => {
         const fila = document.createElement("tr");
 
+        const celdaId = document.createElement("td");
+        celdaId.textContent = libro.id;
+
+        const celdaPortada = document.createElement("td");
+        const isbnPortada = String(libro.isbn || "")
+            .replace(/[^0-9Xx]/g, "")
+            .toUpperCase();
+
+        if (/^(\d{10}|\d{13})$/.test(isbnPortada)) {
+            const imagen = document.createElement("img");
+            imagen.src =
+                `https://covers.openlibrary.org/b/isbn/${isbnPortada}-M.jpg?default=false`;
+            imagen.alt = `Portada de ${libro.titulo}`;
+            imagen.loading = "lazy";
+            imagen.classList.add("portada-libro");
+            imagen.onerror = () => {
+                celdaPortada.textContent = "Sin portada";
+            };
+            celdaPortada.appendChild(imagen);
+        } else {
+            celdaPortada.textContent = "Sin portada";
+        }
+
+        fila.appendChild(celdaId);
+        fila.appendChild(celdaPortada);
+
         [
-            libro.id,
             libro.titulo,
             libro.isbn,
             libro.autor_id,
@@ -391,20 +417,20 @@ function mostrarLibros(libros) {
 
         const celdaAcciones = document.createElement("td");
 
-const botonEditar = document.createElement("button");
-botonEditar.type = "button";
-botonEditar.textContent = "Editar";
-botonEditar.dataset.id = libro.id;
-botonEditar.classList.add("editar-libro");
+        const botonEditar = document.createElement("button");
+        botonEditar.type = "button";
+        botonEditar.textContent = "Editar";
+        botonEditar.dataset.id = libro.id;
+        botonEditar.classList.add("editar-libro");
 
-const botonEliminar = document.createElement("button");
-botonEliminar.type = "button";
-botonEliminar.textContent = "Eliminar";
-botonEliminar.dataset.id = libro.id;
-botonEliminar.classList.add("eliminar-libro");
+        const botonEliminar = document.createElement("button");
+        botonEliminar.type = "button";
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.dataset.id = libro.id;
+        botonEliminar.classList.add("eliminar-libro");
 
-celdaAcciones.append(botonEditar, botonEliminar);
-fila.appendChild(celdaAcciones);
+        celdaAcciones.append(botonEditar, botonEliminar);
+        fila.appendChild(celdaAcciones);
         tablaLibros.appendChild(fila);
     });
 }
@@ -1346,86 +1372,31 @@ document
     });
 
 
-    tablaPrestamos.addEventListener("click", async (evento) => {
+
+    tablaPrestamos.addEventListener("click", (evento) => {
     const boton = evento.target.closest(".devolver-prestamo");
 
-    if (!boton) {
-        return;
-    }
+    if (!boton) return;
 
-    const prestamo = prestamosCargados.find(
-        (elemento) => elemento.id === Number(boton.dataset.id)
+    prestamoSeleccionadoParaDevolucion = prestamosCargados.find(
+        (prestamo) => prestamo.id === Number(boton.dataset.id)
     );
 
-    if (!prestamo) {
+    if (!prestamoSeleccionadoParaDevolucion) {
         mensajePrestamos.textContent = "No se encontró ese préstamo.";
         return;
     }
 
-    const ahora = new Date();
-    const hoy = [
-        ahora.getFullYear(),
-        String(ahora.getMonth() + 1).padStart(2, "0"),
-        String(ahora.getDate()).padStart(2, "0")
-    ].join("-");
-
-    const fechaDevolucion = window.prompt(
-        "Fecha de devolución (AAAA-MM-DD):",
-        hoy
-    );
-
-    if (fechaDevolucion === null) {
-        return;
-    }
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaDevolucion)) {
-        mensajePrestamos.textContent = "Escribe la fecha como AAAA-MM-DD.";
-        return;
-    }
-
-    try {
-        const respuesta = await fetch(`/prestamos/${prestamo.id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                ejemplar_id: prestamo.ejemplar_id,
-                lector_id: prestamo.lector_id,
-                fecha_prestamo: prestamo.fecha_prestamo,
-                fecha_limite: prestamo.fecha_limite,
-                fecha_devolucion: fechaDevolucion
-            })
-        });
-
-        const resultado = await respuesta.json().catch(() => ({}));
-
-        if (respuesta.status === 401) {
-            sessionStorage.removeItem("access_token");
-            window.location.href = "/frontend/login.html";
-            return;
-        }
-
-        if (!respuesta.ok) {
-            throw new Error(
-                typeof resultado.detail === "string"
-                    ? resultado.detail
-                    : "No se pudo registrar la devolución."
-            );
-        }
-
-        await cargarEjemplares();
-        await cargarPrestamos();
-        await cargarSelectoresPrestamo();
-        await cargarIndicadores();
-
-        mensajePrestamos.textContent =
-            "Devolución registrada. Si se entregó tarde, la API generará la multa.";
-    } catch (error) {
-        mensajePrestamos.textContent = error.message;
-    }
+    formularioModalDevolucion.reset();
+    campoFechaDevolucion.hidden = true;
+    fechaDevolucionModal.required = false;
+    mensajeModalDevolucion.textContent = "";
+    modalDevolucion.showModal();
 });
+
+
+  
+
 
 
 async function cargarMultas() {
@@ -1609,3 +1580,137 @@ if (enlaceInicio) {
     enlaceInicio.classList.add("activo");
     enlaceInicio.setAttribute("aria-current", "page");
 }
+
+
+
+const modalDevolucion = document.getElementById("modal-devolucion");
+const formularioModalDevolucion =
+    document.getElementById("formulario-modal-devolucion");
+const selectDevolucionRealizada =
+    document.getElementById("devolucion-realizada");
+const campoFechaDevolucion =
+    document.getElementById("campo-fecha-devolucion");
+const fechaDevolucionModal =
+    document.getElementById("fecha-devolucion-modal");
+const mensajeModalDevolucion =
+    document.getElementById("mensaje-modal-devolucion");
+
+tablaPrestamos.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".devolver-prestamo");
+
+    if (!boton) {
+        return;
+    }
+
+    prestamoSeleccionadoParaDevolucion = prestamosCargados.find(
+        (prestamo) => prestamo.id === Number(boton.dataset.id)
+    );
+
+    if (!prestamoSeleccionadoParaDevolucion) {
+        mensajePrestamos.textContent = "No se encontró ese préstamo.";
+        return;
+    }
+
+    formularioModalDevolucion.reset();
+    campoFechaDevolucion.hidden = true;
+    fechaDevolucionModal.required = false;
+    mensajeModalDevolucion.textContent = "";
+    modalDevolucion.showModal();
+});
+
+selectDevolucionRealizada.addEventListener("change", () => {
+    const realizada = selectDevolucionRealizada.value === "si";
+
+    campoFechaDevolucion.hidden = !realizada;
+    fechaDevolucionModal.required = realizada;
+
+    if (realizada) {
+        const hoy = new Date();
+        fechaDevolucionModal.value = [
+            hoy.getFullYear(),
+            String(hoy.getMonth() + 1).padStart(2, "0"),
+            String(hoy.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+});
+
+document
+    .getElementById("cancelar-modal-devolucion")
+    .addEventListener("click", () => {
+        modalDevolucion.close();
+        prestamoSeleccionadoParaDevolucion = null;
+    });
+
+formularioModalDevolucion.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    if (selectDevolucionRealizada.value === "no") {
+        modalDevolucion.close();
+        prestamoSeleccionadoParaDevolucion = null;
+        mensajePrestamos.textContent =
+            "La devolución no se registró; el préstamo sigue activo.";
+        return;
+    }
+
+    const prestamo = prestamoSeleccionadoParaDevolucion;
+
+    if (!prestamo) {
+        mensajeModalDevolucion.textContent = "No se encontró ese préstamo.";
+        return;
+    }
+
+    const fechaDevolucion = fechaDevolucionModal.value;
+
+    if (fechaDevolucion < prestamo.fecha_prestamo) {
+        mensajeModalDevolucion.textContent =
+            "La devolución no puede ser anterior a la fecha del préstamo.";
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(`/prestamos/${prestamo.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                ejemplar_id: prestamo.ejemplar_id,
+                lector_id: prestamo.lector_id,
+                fecha_prestamo: prestamo.fecha_prestamo,
+                fecha_limite: prestamo.fecha_limite,
+                fecha_devolucion: fechaDevolucion
+            })
+        });
+
+        const resultado = await respuesta.json().catch(() => ({}));
+
+        if (respuesta.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "/frontend/login.html";
+            return;
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                typeof resultado.detail === "string"
+                    ? resultado.detail
+                    : "No se pudo registrar la devolución."
+            );
+        }
+
+        modalDevolucion.close();
+        prestamoSeleccionadoParaDevolucion = null;
+
+        await cargarEjemplares();
+        await cargarPrestamos();
+        await cargarSelectoresPrestamo();
+        await cargarIndicadores();
+        await cargarMultas();
+
+        mensajePrestamos.textContent =
+            "Devolución registrada. Si fue tardía, se generó la multa correspondiente.";
+    } catch (error) {
+        mensajeModalDevolucion.textContent = error.message;
+    }
+});

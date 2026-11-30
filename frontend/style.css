@@ -545,3 +545,73 @@ body.pagina-dashboard {
         background-attachment: scroll;
     }
 }
+
+
+
+/*estilo para agrgar portadas a los libros*/
+.portada-libro {
+    display: block;
+    width: 56px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+}
+
+
+
+
+
+/* Ventana de devolución */
+#modal-devolucion {
+    width: min(92vw, 460px);
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.3);
+}
+
+#modal-devolucion::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+}
+
+#formulario-modal-devolucion {
+    display: grid;
+    gap: 14px;
+}
+
+#formulario-modal-devolucion h3 {
+    margin: 0 0 4px;
+}
+
+#formulario-modal-devolucion select,
+#formulario-modal-devolucion input {
+    width: 100%;
+}
+
+.acciones-modal-devolucion {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.acciones-modal-devolucion button {
+    width: auto;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    #modal-devolucion {
+        padding: 18px;
+    }
+
+    .acciones-modal-devolucion {
+        flex-direction: column-reverse;
+    }
+
+    .acciones-modal-devolucion button {
+        width: 100%;
+    }
+}

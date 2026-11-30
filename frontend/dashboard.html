@@ -145,6 +145,7 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>Portada</th>
                     <th>Título</th>
                     <th>ISBN</th>
                     <th>Autor ID</th>
@@ -324,6 +325,35 @@
             <tbody id="tabla-prestamos"></tbody>
         </table>
     </div>
+
+
+
+
+    
+    <dialog id="modal-devolucion">
+    <form id="formulario-modal-devolucion">
+        <h3>Registrar devolución</h3>
+
+        <label for="devolucion-realizada">¿La devolución se realizó?</label>
+        <select id="devolucion-realizada" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+        </select>
+
+        <div id="campo-fecha-devolucion" hidden>
+            <label for="fecha-devolucion-modal">Fecha de devolución</label>
+            <input id="fecha-devolucion-modal" type="date">
+        </div>
+
+        <p id="mensaje-modal-devolucion" role="status"></p>
+
+        <div class="acciones-modal-devolucion">
+            <button id="cancelar-modal-devolucion" type="button">Cancelar</button>
+            <button type="submit">Continuar</button>
+        </div>
+    </form>
+</dialog>
 </section>
 
             <section class="seccion-modulo modulo-multas vista-modulo" id="multas">
