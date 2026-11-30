@@ -7,6 +7,7 @@ from database import get_db
 from modelos.multa import Multa
 from repositorios.multa_repositorio import MultaRepositorio
 from esquemas import MultaEntrada, MultaRespuesta
+from datetime import date
 
 
 router = APIRouter(prefix="/multas", tags=["Multas"])
@@ -14,6 +15,42 @@ router = APIRouter(prefix="/multas", tags=["Multas"])
 
 @router.get("/", response_model=list[MultaRespuesta])
 def listar_multas(conexion: sqlite3.Connection = Depends(get_db)):
+    hoy = date.today()
+    prestamos_atrasados = conexion.execute(
+        """
+        SELECT id, fecha_limite
+        FROM Prestamo
+        WHERE fecha_devolucion IS NULL
+          AND fecha_limite < ?
+        """,
+        (hoy.isoformat(),),
+    ).fetchall()
+
+    for prestamo in prestamos_atrasados:
+        fecha_limite = date.fromisoformat(prestamo["fecha_limite"])
+        dias_tarde = (hoy - fecha_limite).days
+        monto_actualizado = dias_tarde * 5.00
+
+        multa = conexion.execute(
+            "SELECT id, pagada FROM Multa WHERE prestamo_id = ?",
+            (prestamo["id"],),
+        ).fetchone()
+
+        if multa is None:
+            conexion.execute(
+                """
+                INSERT INTO Multa (prestamo_id, monto, pagada)
+                VALUES (?, ?, 'no')
+                """,
+                (prestamo["id"], monto_actualizado),
+            )
+        elif multa["pagada"] == "no":
+            conexion.execute(
+                "UPDATE Multa SET monto = ? WHERE id = ?",
+                (monto_actualizado, multa["id"]),
+            )
+
+    conexion.commit()
     return MultaRepositorio(conexion).listar()
 
 

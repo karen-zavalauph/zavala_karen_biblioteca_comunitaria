@@ -51,7 +51,8 @@ if (!token) {
     cargarLibros()
     .then(() => cargarEjemplares())
     .then(() => cargarLectores())
-    .then(() => cargarPrestamos());
+    .then(() => cargarPrestamos())
+    .then(() => cargarMultas());
     cargarSelectoresPrestamo();
     cargarMultas();
 }
@@ -1436,11 +1437,23 @@ function mostrarMultas(multas) {
     tablaMultas.replaceChildren();
 
     multas.forEach((multa) => {
+
+        const prestamo = prestamosCargados.find(
+    (elemento) => elemento.id === multa.prestamo_id
+);
+
+const lector = prestamo
+    ? lectoresCargados.find(
+        (elemento) => elemento.id === prestamo.lector_id
+    )
+    : null;
+
+    
         const fila = document.createElement("tr");
         const estadoPago = multa.pagada === "si" ? "Sí" : "No";
 
         [
-            multa.id,
+            lector ? lector.nombre : "Lector no encontrado",
             multa.prestamo_id,
             `L ${Number(multa.monto).toFixed(2)}`,
             estadoPago
@@ -1583,11 +1596,36 @@ if (enlaceInicio) {
 
 
 
+
+
+function fechaHoyLocal() {
+    const hoy = new Date();
+
+    return [
+        hoy.getFullYear(),
+        String(hoy.getMonth() + 1).padStart(2, "0"),
+        String(hoy.getDate()).padStart(2, "0")
+    ].join("-");
+}
+
+
 const modalDevolucion = document.getElementById("modal-devolucion");
 const formularioModalDevolucion =
     document.getElementById("formulario-modal-devolucion");
-const selectDevolucionRealizada =
-    document.getElementById("devolucion-realizada");
+selectDevolucionRealizada.addEventListener("change", () => {
+    const realizada = selectDevolucionRealizada.value === "si";
+
+    campoFechaDevolucion.hidden = !realizada;
+    fechaDevolucionModal.required = realizada;
+
+    if (realizada) {
+        fechaDevolucionModal.min =
+            prestamoSeleccionadoParaDevolucion.fecha_prestamo;
+        fechaDevolucionModal.max = fechaHoyLocal();
+        fechaDevolucionModal.value = fechaHoyLocal();
+    }
+});
+
 const campoFechaDevolucion =
     document.getElementById("campo-fecha-devolucion");
 const fechaDevolucionModal =
@@ -1660,6 +1698,12 @@ formularioModalDevolucion.addEventListener("submit", async (evento) => {
     }
 
     const fechaDevolucion = fechaDevolucionModal.value;
+
+    if (fechaDevolucion !== fechaHoyLocal()) {
+    mensajeModalDevolucion.textContent =
+        "La fecha de devolución debe ser la fecha actual.";
+    return;
+}
 
     if (fechaDevolucion < prestamo.fecha_prestamo) {
         mensajeModalDevolucion.textContent =

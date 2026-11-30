@@ -7,6 +7,7 @@ from database import get_db
 from modelos.prestamo import Prestamo
 from repositorios.prestamo_repositorio import PrestamoRepositorio
 from esquemas import PrestamoEntrada, PrestamoRespuesta
+from datetime import date
 
 
 router = APIRouter(prefix="/prestamos", tags=["Préstamos"])
@@ -155,11 +156,30 @@ def actualizar_prestamo(
             detail="No se puede cambiar el lector ni el ejemplar del préstamo",
         )
 
+    
+
+    if (
+            datos.fecha_devolucion is not None
+            and datos.fecha_devolucion != date.today()
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="La fecha de devolución debe ser la fecha actual",
+            )
+
+
+    
+
     fecha_devolucion = (
         datos.fecha_devolucion.isoformat()
         if datos.fecha_devolucion is not None
         else None
     )
+
+
+
+    
+
 
     try:
         conexion.execute(
