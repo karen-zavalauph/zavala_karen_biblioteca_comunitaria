@@ -1,0 +1,153 @@
+import { token, tablaMultas, mensajeMultas, estado } from "./contexto.js";
+
+export async function cargarMultas() {
+    mensajeMultas.textContent = "Cargando multas...";
+
+    try {
+        const respuesta = await fetch("/multas/", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (respuesta.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "/frontend/login.html";
+            return;
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                `No se pudieron cargar las multas (HTTP ${respuesta.status}).`
+            );
+        }
+
+        estado.multasCargadas = await respuesta.json();
+        mostrarMultas(estado.multasCargadas);
+
+        mensajeMultas.textContent = estado.multasCargadas.length
+            ? ""
+            : "Todavía no hay multas registradas.";
+    } catch (error) {
+        mensajeMultas.textContent = error.message;
+    }
+}
+
+export function mostrarMultas(multas) {
+    tablaMultas.replaceChildren();
+
+    multas.forEach((multa) => {
+
+        const prestamo = estado.prestamosCargados.find(
+    (elemento) => elemento.id === multa.prestamo_id
+);
+
+const lector = prestamo
+    ? estado.lectoresCargados.find(
+        (elemento) => elemento.id === prestamo.lector_id
+    )
+    : null;
+
+    
+        const fila = document.createElement("tr");
+        const estadoPago = multa.pagada === "si" ? "Sí" : "No";
+
+        [
+            lector ? lector.nombre : "Lector no encontrado",
+            multa.prestamo_id,
+            `L ${Number(multa.monto).toFixed(2)}`,
+            estadoPago
+        ].forEach((valor) => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+        });
+
+        const celdaAcciones = document.createElement("td");
+
+if (multa.pagada === "no") {
+    const botonPagar = document.createElement("button");
+    botonPagar.type = "button";
+    botonPagar.textContent = "Marcar pagada";
+    botonPagar.dataset.id = multa.id;
+    botonPagar.classList.add("pagar-multa");
+    celdaAcciones.appendChild(botonPagar);
+} else {
+    celdaAcciones.textContent = "Pagada";
+}
+
+fila.appendChild(celdaAcciones);
+        tablaMultas.appendChild(fila);
+    });
+}
+
+document.getElementById("buscar-multa").addEventListener("input", (evento) => {
+    const busqueda = evento.target.value.trim().toLocaleLowerCase();
+
+    const filtradas = estado.multasCargadas.filter((multa) => {
+        const estado = multa.pagada === "si" ? "pagada" : "pendiente";
+
+        return String(multa.prestamo_id).includes(busqueda) ||
+            estado.includes(busqueda) ||
+            multa.pagada.includes(busqueda);
+    });
+
+    mostrarMultas(filtradas);
+
+    mensajeMultas.textContent = filtradas.length
+        ? ""
+        : "No se encontraron multas que coincidan con la búsqueda.";
+});
+
+tablaMultas.addEventListener("click", async (evento) => {
+    const boton = evento.target.closest(".pagar-multa");
+
+    if (!boton) {
+        return;
+    }
+
+    const multa = estado.multasCargadas.find(
+        (elemento) => elemento.id === Number(boton.dataset.id)
+    );
+
+    if (!multa) {
+        mensajeMultas.textContent = "No se encontró esa multa.";
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(`/multas/${multa.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                prestamo_id: multa.prestamo_id,
+                monto: multa.monto,
+                pagada: "si"
+            })
+        });
+
+        const resultado = await respuesta.json().catch(() => ({}));
+
+        if (respuesta.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "/frontend/login.html";
+            return;
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                typeof resultado.detail === "string"
+                    ? resultado.detail
+                    : "No se pudo actualizar la multa."
+            );
+        }
+
+        await cargarMultas();
+        mensajeMultas.textContent = "Multa marcada como pagada.";
+    } catch (error) {
+        mensajeMultas.textContent = error.message;
+    }
+});

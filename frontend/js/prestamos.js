@@ -1,0 +1,224 @@
+import { token, tablaPrestamos, mensajePrestamos, selectorEjemplarPrestamo, selectorLectorPrestamo, estado } from "./contexto.js";
+import { cargarIndicadores } from "./indicadores.js";
+
+export async function cargarPrestamos() {
+    mensajePrestamos.textContent = "Cargando préstamos...";
+
+    try {
+        const respuesta = await fetch("/prestamos/", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (respuesta.status === 401) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "/frontend/login.html";
+            return;
+        }
+
+        if (!respuesta.ok) {
+            throw new Error(
+                `No se pudieron cargar los préstamos (HTTP ${respuesta.status}).`
+            );
+        }
+
+        estado.prestamosCargados = await respuesta.json();
+        mostrarPrestamos(estado.prestamosCargados);
+
+        mensajePrestamos.textContent = estado.prestamosCargados.length
+            ? ""
+            : "Todavía no hay préstamos registrados.";
+    } catch (error) {
+        mensajePrestamos.textContent = error.message;
+    }
+}
+
+export function mostrarPrestamos(prestamos) {
+    tablaPrestamos.replaceChildren();
+
+    prestamos.forEach((prestamo) => {
+        const ejemplar = estado.ejemplaresCargados.find(
+            (elemento) => elemento.id === prestamo.ejemplar_id
+        );
+
+        const libro = ejemplar
+            ? estado.librosCargados.find(
+                (elemento) => elemento.id === ejemplar.libro_id
+            )
+            : null;
+
+        const lector = estado.lectoresCargados.find(
+            (elemento) => elemento.id === prestamo.lector_id
+        );
+
+        const nombreLibro = libro
+            ? `${libro.titulo} (${ejemplar.codigo})`
+            : `Ejemplar ID ${prestamo.ejemplar_id}`;
+
+        const nombreLector = lector
+            ? `${lector.nombre} (${lector.identificacion})`
+            : `Lector ID ${prestamo.lector_id}`;
+
+        const fila = document.createElement("tr");
+
+        [
+            prestamo.id,
+            nombreLibro,
+            nombreLector,
+            prestamo.fecha_prestamo,
+            prestamo.fecha_limite,
+            prestamo.fecha_devolucion || "Pendiente"
+        ].forEach((valor) => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+        });
+
+        const celdaAcciones = document.createElement("td");
+
+if (prestamo.fecha_devolucion === null) {
+    const botonDevolver = document.createElement("button");
+    botonDevolver.type = "button";
+    botonDevolver.textContent = "Registrar devolución";
+    botonDevolver.dataset.id = prestamo.id;
+    botonDevolver.classList.add("devolver-prestamo");
+    celdaAcciones.appendChild(botonDevolver);
+} else {
+    celdaAcciones.textContent = "Devuelto";
+}
+
+fila.appendChild(celdaAcciones);
+        tablaPrestamos.appendChild(fila);
+    });
+}
+
+export async function cargarSelectoresPrestamo() {
+    try {
+        const opciones = {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        };
+
+        const [respuestaEjemplares, respuestaLectores] = await Promise.all([
+            fetch("/ejemplares/", opciones),
+            fetch("/lectores/", opciones)
+        ]);
+
+        if (
+            respuestaEjemplares.status === 401 ||
+            respuestaLectores.status === 401
+        ) {
+            sessionStorage.removeItem("access_token");
+            window.location.href = "/frontend/login.html";
+            return;
+        }
+
+        if (!respuestaEjemplares.ok || !respuestaLectores.ok) {
+            throw new Error("No se pudieron cargar los datos de los selectores.");
+        }
+
+        const [ejemplares, lectores] = await Promise.all([
+            respuestaEjemplares.json(),
+            respuestaLectores.json()
+        ]);
+
+        selectorEjemplarPrestamo.replaceChildren(
+            new Option("Selecciona un ejemplar", "")
+        );
+
+        ejemplares
+            .filter((ejemplar) => ejemplar.estado === "disponible")
+            .forEach((ejemplar) => {
+                selectorEjemplarPrestamo.appendChild(
+                    new Option(
+                        `${ejemplar.codigo} (Libro ${ejemplar.libro_id})`,
+                        ejemplar.id
+                    )
+                );
+            });
+
+        selectorLectorPrestamo.replaceChildren(
+            new Option("Selecciona un lector", "")
+        );
+
+        lectores.forEach((lector) => {
+            selectorLectorPrestamo.appendChild(
+                new Option(
+                    `${lector.nombre} — ${lector.identificacion}`,
+                    lector.id
+                )
+            );
+        });
+    } catch (error) {
+        mensajePrestamos.textContent = error.message;
+    }
+}
+
+document.getElementById("buscar-prestamo").addEventListener("input", (evento) => {
+    const busqueda = evento.target.value.trim().toLocaleLowerCase();
+
+    const filtrados = estado.prestamosCargados.filter((prestamo) =>
+        String(prestamo.lector_id).includes(busqueda) ||
+        String(prestamo.ejemplar_id).includes(busqueda)
+    );
+
+    mostrarPrestamos(filtrados);
+
+    mensajePrestamos.textContent = filtrados.length
+        ? ""
+        : "No se encontraron préstamos que coincidan con la búsqueda.";
+});
+
+document
+    .getElementById("formulario-prestamo")
+    .addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+
+        const nuevoPrestamo = {
+            ejemplar_id: Number(selectorEjemplarPrestamo.value),
+            lector_id: Number(selectorLectorPrestamo.value),
+            fecha_prestamo: document.getElementById("prestamo-fecha").value,
+            fecha_limite: document.getElementById("prestamo-limite").value
+        };
+
+        mensajePrestamos.textContent = "Registrando préstamo...";
+
+        try {
+            const respuesta = await fetch("/prestamos/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(nuevoPrestamo)
+            });
+
+            const resultado = await respuesta.json().catch(() => ({}));
+
+            if (respuesta.status === 401) {
+                sessionStorage.removeItem("access_token");
+                window.location.href = "/frontend/login.html";
+                return;
+            }
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    typeof resultado.detail === "string"
+                        ? resultado.detail
+                        : "No se pudo registrar el préstamo."
+                );
+            }
+
+            evento.target.reset();
+            await cargarPrestamos();
+            await cargarSelectoresPrestamo();
+            await cargarIndicadores();
+
+            mensajePrestamos.textContent =
+                `Préstamo ${resultado.id} registrado correctamente.`;
+        } catch (error) {
+            mensajePrestamos.textContent = error.message;
+        }
+    });
