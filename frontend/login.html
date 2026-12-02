@@ -6,16 +6,27 @@
     <title>Iniciar sesión | Biblioteca Comunitaria</title>
     <link rel="stylesheet" href="/frontend/style.css">
 </head>
-<body>
+<body class="pagina-login">
     <main class="contenedor">
+        <aside class="presentacion-login" aria-label="Biblioteca Comunitaria">
+            <img class="logo-login" src="/frontend/logo-uph.svg" alt="Universidad Politécnica de Honduras" width="270" height="82">
+            <div class="presentacion-texto">
+                <span class="ceja">BIBLIOTECA COMUNITARIA</span>
+                <h1>El conocimiento<br>nos conecta.</h1>
+                <p>Autores, libros y lectores.<br>Una biblioteca, toda una comunidad.</p>
+            </div>
+            <span class="pie-presentacion">Universidad Politécnica de Honduras</span>
+        </aside>
+        <div class="acceso-login">
         <form id="formulario-login" class="tarjeta">
-            <h1>Biblioteca Comunitaria</h1>
+            <span class="ceja">BIBLIOTECA COMUNITARIA</span>
+            <h2>Bienvenido de nuevo.</h2>
             <p>Inicia sesión para continuar</p>
 
             <label for="nombre_usuario">Nombre de usuario</label>
             <input
                 id="nombre_usuario"
-                name="nombre_usuario"
+                name="nombre_usuario" autocomplete="username" placeholder="Tu nombre de usuario"
                 type="text"
                 required
             >
@@ -23,7 +34,7 @@
             <label for="contrasena">Contraseña</label>
             <input
                 id="contrasena"
-                name="contrasena"
+                name="contrasena" autocomplete="current-password" placeholder="Tu contraseña"
                 type="password"
                 required
             >
@@ -31,24 +42,9 @@
             <button type="submit">Iniciar sesión</button>
             <p id="mensaje" role="status"></p>
         </form>
+        </div>
     </main>
 
     <script src="/frontend/app.js"></script>
 </body>
 </html>
-
-        
-
-
-
-
-
-
-
-    <script src="script.js"></script>
-
-
-    </body>
-</html>
-
-

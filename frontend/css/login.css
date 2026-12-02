@@ -1,0 +1,47 @@
+.pagina-login { background: white; }
+.pagina-login .contenedor { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; padding: 16px; gap: 16px; }
+.presentacion-login {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 680px;
+    padding: clamp(28px, 4vw, 64px);
+    border-radius: 12px;
+    background: var(--morado);
+    color: white;
+}
+.presentacion-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #1f1760bf, #1f1760c9 45%, #1f1760f5), url("/frontend/fondo-biblioteca.jpg") center / cover;
+}
+.logo-login { width: 260px; max-width: 100%; height: auto; padding: 15px 18px; background: white; border-radius: 4px; }
+.presentacion-texto { padding: 80px 0; }
+.presentacion-texto .ceja { color: var(--amarillo); margin-bottom: 22px; }
+.presentacion-texto h1 { color: white; font-size: clamp(2.5rem, 4.2vw, 4.25rem); line-height: 1.09; letter-spacing: -.045em; font-weight: 600; }
+.presentacion-texto h1::after { content: ""; display: block; width: 48px; height: 4px; background: var(--amarillo); margin: 32px 0; }
+.presentacion-texto p { color: #e0dced; font-size: 1rem; line-height: 1.8; }
+.pie-presentacion { font-size: .8125rem; color: #ddd8ed; }
+.acceso-login { display: grid; place-items: center; padding: 40px 24px; }
+.pagina-login .tarjeta { width: 100%; max-width: 384px; }
+.pagina-login .tarjeta > .ceja { color: var(--secundario); margin-bottom: 18px; }
+.pagina-login h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
+.pagina-login .tarjeta > p { color: var(--secundario); margin: 12px 0 36px; }
+.pagina-login label { margin-top: 22px; }
+.pagina-login button { width: 100%; margin-top: 30px; }
+.pagina-login #mensaje { margin: 18px 0 0; }
+@media (max-width: 760px) {
+    .pagina-login .contenedor { grid-template-columns: 1fr; padding: 10px; gap: 0; }
+    .presentacion-login { min-height: auto; padding: 26px; }
+    .logo-login { width: 210px; }
+    .presentacion-texto { padding: 36px 0 12px; }
+    .presentacion-texto h1 { font-size: 2.5rem; }
+    .presentacion-texto h1::after { margin: 20px 0; }
+    .presentacion-texto p, .pie-presentacion { display: none; }
+    .acceso-login { padding: 44px 20px; }
+}

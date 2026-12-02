@@ -1,0 +1,27 @@
+label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 8px; color: var(--tinta); }
+input, select { width: 100%; min-width: 0; min-height: 46px; padding: 11px 13px; border: 1px solid #d7d4e3; border-radius: 6px; background: white; color: var(--tinta); font-size: 1rem; transition: border-color .18s, box-shadow .18s; }
+input::placeholder { color: #858193; opacity: 1; }
+input:hover, select:hover { border-color: #9e97bb; }
+input:focus, select:focus { outline: none; border-color: var(--morado); box-shadow: 0 0 0 3px #1f176012; }
+select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%231f1760' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.formulario-modulo { background: white; padding: 26px 28px; border: 1px solid var(--borde); border-radius: 9px; margin-bottom: 28px; }
+.titulo-formulario { font-size: 1rem; font-weight: 600; margin: 0 0 24px; }
+[class^="rejilla-formulario-"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 24px; }
+.rejilla-formulario-prestamo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#formulario-autor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 20px; }
+#formulario-autor .titulo-formulario, #formulario-autor label { grid-column: 1 / -1; }
+#formulario-autor label { margin-bottom: 8px; }
+#formulario-autor button { min-height: 46px; }
+[class^="busqueda-"] { max-width: 420px; margin: 28px 0 20px; }
+input[type="search"] { padding-left: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' fill='none' stroke='%23757089' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 13px center; }
+.seccion-modulo > [role="status"] { margin: 16px 0; border-left: 3px solid var(--amarillo); padding: 8px 14px; background: var(--suave); border-radius: 0 4px 4px 0; }
+#multas > p:not([role]) { color: var(--secundario); font-size: .9375rem; border-left: 3px solid var(--amarillo); background: white; padding: 18px 20px; border-radius: 0 6px 6px 0; }
+@media (max-width: 1100px) { [class^="rejilla-formulario-"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+    .formulario-modulo { padding: 22px 18px; }
+    [class^="rejilla-formulario-"] { grid-template-columns: 1fr; gap: 18px; }
+    .formulario-modulo > button { width: 100%; }
+    #formulario-autor { grid-template-columns: 1fr; }
+    #formulario-autor button { margin-top: 20px; }
+    [class^="busqueda-"] { max-width: none; }
+}

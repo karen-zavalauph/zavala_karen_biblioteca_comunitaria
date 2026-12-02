@@ -1,0 +1,17 @@
+.tabla-contenedor { width: 100%; overflow-x: auto; background: white; border: 1px solid var(--borde); border-radius: 9px; scrollbar-width: thin; scrollbar-color: #bcb6d2 transparent; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+th { background: #f0eef5; color: #635c7d; font-weight: 600; font-size: .8125rem; padding: 15px 20px; white-space: nowrap; border-bottom: 1px solid var(--borde); }
+td { padding: 18px 20px; border-bottom: 1px solid #eeecf3; vertical-align: middle; line-height: 1.5; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fcfbfe; }
+td:first-child { color: var(--secundario); font-variant-numeric: tabular-nums; }
+td:last-child { white-space: nowrap; }
+td button { display: inline-flex; min-height: 36px; padding: 6px 11px; margin: 2px 6px 2px 0; background: var(--suave); color: var(--morado); font-size: .8125rem; border: 1px solid #e6e1f0; border-radius: 5px; }
+td button:hover { background: #e5ddf3; border-color: #c4b8dd; }
+td button[class^="eliminar-"] { background: white; color: #a53745; border-color: #eddae0; }
+td button[class^="eliminar-"]:hover { background: #fcf0f2; border-color: #dcb4be; }
+.portada-libro { display: block; width: 48px; height: 68px; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 2px 3px 6px #1f17601a; }
+#libros table { min-width: 1060px; }
+#ejemplares table, #lectores table, #multas table { min-width: 650px; }
+#prestamos table { min-width: 960px; }
+@media (max-width: 560px) { td, th { padding: 14px 16px; } #autores table { min-width: 450px; } td button { min-height: 44px; } }
