@@ -1,4 +1,7 @@
+from repositorios.relaciones import validar_relacion_activa
 import sqlite3
+
+from esquemas import EstadoEntrada
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import Response
@@ -37,6 +40,7 @@ def crear_ejemplar(
     datos: EjemplarEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
+    validar_relacion_activa(conexion, "Libro", datos.libro_id)
     ejemplar = Ejemplar(**datos.model_dump(mode="json"))
     try:
         return EjemplarRepositorio(conexion).crear(ejemplar)
@@ -53,6 +57,10 @@ def actualizar_ejemplar(
     datos: EjemplarEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
+    anterior = EjemplarRepositorio(conexion).obtener(ejemplar_id)
+    if anterior is None:
+        raise HTTPException(status_code=404, detail="Ejemplar no encontrado")
+    validar_relacion_activa(conexion, "Libro", datos.libro_id, anterior.libro_id)
     ejemplar = Ejemplar(**datos.model_dump(mode="json"))
     try:
         actualizado = EjemplarRepositorio(conexion).actualizar(
@@ -79,6 +87,8 @@ def eliminar_ejemplar(
 ):
     try:
         eliminado = EjemplarRepositorio(conexion).eliminar(ejemplar_id)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
     except sqlite3.IntegrityError:
         raise HTTPException(
             status_code=409,
@@ -88,3 +98,17 @@ def eliminar_ejemplar(
     if not eliminado:
         raise HTTPException(status_code=404, detail="Ejemplar no encontrado")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@router.patch("/{ejemplar_id}/estado", response_model=EjemplarRespuesta)
+def cambiar_estado_ejemplar(
+    ejemplar_id: int,
+    datos: EstadoEntrada,
+    conexion: sqlite3.Connection = Depends(get_db),
+):
+    try:
+        registro = EjemplarRepositorio(conexion).cambiar_estado(ejemplar_id, datos.activo)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    if registro is None:
+        raise HTTPException(status_code=404, detail="Ejemplar no encontrado")
+    return registro

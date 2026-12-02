@@ -9,4 +9,4 @@ class Libro:
     anio:int
     editorial: str
     id: int | None = None
-    
+    activo: bool = True

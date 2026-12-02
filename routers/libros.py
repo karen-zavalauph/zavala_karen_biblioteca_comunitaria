@@ -1,4 +1,7 @@
+from repositorios.relaciones import validar_relacion_activa
 import sqlite3
+
+from esquemas import EstadoEntrada
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import Response
@@ -35,6 +38,7 @@ def crear_libro(
     datos:LibroEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
+    validar_relacion_activa(conexion, "Autor", datos.autor_id)
     libro= Libro(**datos.model_dump())
     try:
         return LibroRepositorio(conexion).crear(libro)
@@ -52,6 +56,10 @@ def actualizar_libro(
     datos:LibroEntrada,
     conexion:sqlite3.Connection=Depends(get_db),
 ):
+    anterior = LibroRepositorio(conexion).obtener(libro_id)
+    if anterior is None:
+        raise HTTPException(status_code=404, detail="Libro no encontrado")
+    validar_relacion_activa(conexion, "Autor", datos.autor_id, anterior.autor_id)
     libro= Libro(**datos.model_dump())
     try:
         actualizado=LibroRepositorio(conexion).actualizar(libro_id, libro)
@@ -75,6 +83,8 @@ def eliminar_libro(
 ):
     try:
         eliminado=LibroRepositorio(conexion).eliminar(libro_id)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
     except sqlite3.IntegrityError:
         raise HTTPException(
             status_code=409,
@@ -84,3 +94,17 @@ def eliminar_libro(
     if not eliminado:
         raise HTTPException(status_code=404, detail="Libro no encontrado")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@router.patch("/{libro_id}/estado", response_model=LibroRespuesta)
+def cambiar_estado_libro(
+    libro_id: int,
+    datos: EstadoEntrada,
+    conexion: sqlite3.Connection = Depends(get_db),
+):
+    try:
+        registro = LibroRepositorio(conexion).cambiar_estado(libro_id, datos.activo)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    if registro is None:
+        raise HTTPException(status_code=404, detail="Libro no encontrado")
+    return registro

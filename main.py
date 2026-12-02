@@ -1,3 +1,7 @@
+from contextlib import asynccontextmanager
+from database import get_connection
+from migraciones import aplicar_migraciones
+
 from fastapi import FastAPI, Depends 
 
 from fastapi.staticfiles import StaticFiles
@@ -14,7 +18,18 @@ from seguridad import obtener_usuario_actual
 from fastapi.responses import RedirectResponse
 
 
+@asynccontextmanager
+async def lifespan(app):
+    conexion = get_connection()
+    try:
+        aplicar_migraciones(conexion)
+    finally:
+        conexion.close()
+    yield
+
+
 app=FastAPI(
+    lifespan=lifespan,
     title="API de Biblioteca Comunitaria",
     description="Gestión de autores y libros de la biblioteca",
     version="1.0.0",

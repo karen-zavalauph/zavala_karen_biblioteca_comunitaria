@@ -14,3 +14,4 @@ class Ejemplar:
     codigo: str
     estado: EstadoEjemplar
     id: int | None = None
+    activo: bool = True

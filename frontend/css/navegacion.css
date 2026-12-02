@@ -1,0 +1,44 @@
+/* Barra superior solicitada: morado institucional y seleccion amarilla. */
+.pagina-dashboard .menu-superior {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    width: 100%;
+    min-height: 86px;
+    padding: 14px max(24px, calc((100vw - 1480px) / 2));
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    background: var(--morado);
+    border: 0;
+    border-bottom: 3px solid var(--amarillo);
+    overflow: visible;
+    box-shadow: 0 3px 12px #1f176010;
+}
+.marca-menu { flex-shrink: 0; display: flex; align-items: center; gap: 14px; padding: 0; border: 0; }
+.marca-menu img { width: 46px; height: 46px; padding: 4px; background: white; border-radius: 4px; }
+.marca-menu > span { margin: 0; color: white; font-size: .9375rem; font-weight: 600; }
+.enlaces-menu { display: flex; flex: 1; flex-direction: row; justify-content: flex-end; align-items: center; gap: 5px; overflow: visible; padding: 0; }
+.enlaces-menu a { display: inline-flex; align-items: center; text-decoration: none; font-weight: 500; min-height: 40px; padding: 10px 12px; border: 0; color: #e7e2f6; font-size: .875rem; border-radius: 6px; white-space: nowrap; }
+.enlaces-menu a .icono { display: none; }
+.enlaces-menu a:hover { background: #ffffff14; color: white; }
+.enlaces-menu a.activo { border: 0; background: var(--amarillo); color: var(--morado); font-weight: 700; }
+#cerrar-sesion { min-height: 40px; margin: 0 0 0 12px; padding: 9px 13px; border: 1px solid #ffffff35; border-radius: 6px; color: var(--morado); background: white; font-size: .8125rem; white-space: nowrap; }
+#cerrar-sesion:hover { background: #f4efff; }
+#cerrar-sesion .icono { display: none; }
+.pagina-dashboard .contenedor { margin: 0; padding: 0 clamp(20px, 4vw, 64px) 48px; }
+@media (max-width: 1200px) {
+    .pagina-dashboard .menu-superior { flex-wrap: wrap; gap: 12px; padding: 12px 24px 0; }
+    .marca-menu { width: 100%; }
+    .marca-menu img { width: 38px; height: 38px; }
+    .enlaces-menu { flex: 1; width: 100%; justify-content: flex-start; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #7667aa transparent; }
+    .enlaces-menu a { flex-shrink: 0; }
+    #cerrar-sesion { margin-left: auto; flex-shrink: 0; }
+}
+@media (max-width: 560px) {
+    .pagina-dashboard .menu-superior { padding: 10px 16px 0; }
+    .marca-menu > span { max-width: none; text-align: left; font-size: .875rem; }
+    .enlaces-menu a { padding: 10px 13px; }
+    .pagina-dashboard .contenedor { padding: 0 16px 32px; }
+}

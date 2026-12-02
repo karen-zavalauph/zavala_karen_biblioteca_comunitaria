@@ -1,0 +1,57 @@
+.encabezado-modulo { padding-right: 210px; margin-bottom: 28px; }
+.seccion-modulo { position: relative; }
+.acciones-modulo { position: absolute; top: 0; right: 0; }
+.acciones-modulo button { gap: 9px; }
+.acciones-modulo button > span { font-size: 1.25rem; font-weight: 400; }
+.barra-listado { display: flex; align-items: flex-end; gap: 18px; margin: 22px 0; }
+.barra-listado [class^="busqueda-"] { margin: 0; flex: 1; max-width: 480px; }
+.filtro-estado { width: 180px; }
+.insignia { display: inline-block; padding: 4px 9px; border-radius: 4px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.insignia.activo { background: #eeebf7; color: #403273; }
+.insignia.inactivo { background: #f0eff2; color: #6b687d; }
+.lista-vacia { padding: 48px 24px; text-align: center; color: var(--secundario); }
+.modal-crud { width: min(94vw, 680px); max-height: 90svh; padding: 0; border: 1px solid var(--borde); border-radius: 14px; background: white; color: var(--tinta); box-shadow: 0 28px 100px #110b3b35; }
+.modal-crud::backdrop { background: #17113080; backdrop-filter: blur(3px); }
+.cabecera-modal { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 28px 30px 24px; border-bottom: 1px solid var(--borde); }
+.cabecera-modal .ceja { font-size: .6875rem; color: var(--secundario); margin-bottom: 10px; }
+.cabecera-modal h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -.03em; }
+.cabecera-modal p { color: var(--secundario); font-size: .9375rem; margin-top: 7px; }
+.cerrar-modal { min-width: 36px; min-height: 36px; padding: 0; font-size: 1.75rem; background: transparent; color: var(--secundario); font-weight: 400; line-height: 1; }
+.cerrar-modal:hover { background: var(--suave); color: var(--morado); }
+.formulario-modal { padding: 26px 30px 0; }
+.formulario-modal [class^="rejilla-formulario-"] { display: grid; margin-bottom: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+#formulario-autor.formulario-modal { display: block; }
+#formulario-autor.formulario-modal label { margin-bottom: 8px; }
+.formulario-modal [role="status"] { margin: 16px 0; }
+.pie-modal { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 26px; padding: 20px 0; border-top: 1px solid var(--borde); }
+.boton-secundario { color: var(--morado); background: white; border-color: var(--borde); }
+.boton-secundario:hover { background: var(--suave); }
+.modal-confirmacion { max-width: 480px; }
+.modal-confirmacion .cabecera-modal { align-items: center; border-bottom: 0; }
+#detalle-confirmacion { padding: 0 30px; color: var(--secundario); line-height: 1.7; overflow-wrap: anywhere; }
+.modal-confirmacion .pie-modal { margin: 24px 30px 0; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (max-width: 560px) {
+    .encabezado-modulo { padding-right: 0; margin-bottom: 20px; }
+    .acciones-modulo { position: static; margin-bottom: 22px; }
+    .barra-listado { gap: 12px; align-items: stretch; flex-direction: column; }
+    .barra-listado [class^="busqueda-"] { max-width: none; }
+    .filtro-estado { width: 100%; }
+    .cabecera-modal { padding: 24px 22px; }
+    .formulario-modal { padding: 22px 22px 0; }
+    .formulario-modal [class^="rejilla-formulario-"] { grid-template-columns: 1fr; }
+    .pie-modal { flex-direction: column-reverse; align-items: stretch; }
+    .pie-modal button { width: 100%; }
+    #detalle-confirmacion { padding: 0 22px; }
+    .modal-confirmacion .pie-modal { margin: 22px 22px 0; }
+}
+/* Mantiene las acciones visibles incluso en formularios largos de movil. */
+.modal-crud[open] { display: flex; flex-direction: column; overflow: hidden; }
+.cabecera-modal { flex-shrink: 0; }
+.formulario-modal, #formulario-autor.formulario-modal { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.campos-modal { padding: 26px 30px 0; overflow-y: auto; min-height: 0; }
+.formulario-modal .pie-modal { flex-shrink: 0; margin: 20px 30px 0; }
+@media (max-width: 560px) {
+    .campos-modal { padding: 22px 22px 0; }
+    .formulario-modal .pie-modal { margin: 20px 22px 0; }
+}

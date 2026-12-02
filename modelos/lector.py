@@ -7,3 +7,4 @@ class Lector:
     identificacion: str
     telefono: str
     id: int | None = None
+    activo: bool = True

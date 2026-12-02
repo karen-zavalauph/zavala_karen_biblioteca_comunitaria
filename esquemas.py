@@ -14,6 +14,7 @@ class AutorEntrada(BaseModel):
 
 
 class AutorRespuesta(AutorEntrada):
+    activo: bool = True
     id: int
     model_config= ConfigDict(from_attributes=True)
 
@@ -28,6 +29,7 @@ class LibroEntrada(BaseModel):
 
 
 class LibroRespuesta(LibroEntrada):
+    activo: bool = True
     id:int
     model_config=ConfigDict(from_attributes=True)
 
@@ -44,6 +46,7 @@ class LectorEntrada(BaseModel):
 
 
 class LectorRespuesta(LectorEntrada):
+    activo: bool = True
     id: int
     model_config = ConfigDict(from_attributes=True)
 
@@ -57,6 +60,7 @@ class EjemplarEntrada(BaseModel):
 
 
 class EjemplarRespuesta(EjemplarEntrada):
+    activo: bool = True
     id: int
     model_config = ConfigDict(from_attributes=True)
 
@@ -117,3 +121,6 @@ class UsuarioRespuesta(BaseModel):
     nombre_usuario: str
     id: int
     model_config = ConfigDict(from_attributes=True)
+
+class EstadoEntrada(BaseModel):
+    activo: bool

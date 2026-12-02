@@ -1,0 +1,10 @@
+#modal-devolucion { width: min(92vw, 480px); max-height: 90svh; overflow-y: auto; padding: 32px; border: 1px solid var(--borde); border-radius: 12px; color: var(--tinta); box-shadow: 0 24px 80px #110b3b40; }
+#modal-devolucion::backdrop { background: #17113080; backdrop-filter: blur(3px); }
+#formulario-modal-devolucion { display: grid; gap: 14px; }
+#formulario-modal-devolucion h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; margin-bottom: 16px; }
+#formulario-modal-devolucion label { margin-bottom: 0; }
+#campo-fecha-devolucion label { margin-bottom: 8px; }
+.acciones-modal-devolucion { display: flex; justify-content: flex-end; gap: 10px; padding-top: 22px; margin-top: 10px; border-top: 1px solid var(--borde); }
+#cancelar-modal-devolucion { background: white; border-color: var(--borde); color: var(--morado); }
+#cancelar-modal-devolucion:hover { background: var(--suave); }
+@media (max-width: 480px) { #modal-devolucion { padding: 24px; } .acciones-modal-devolucion { flex-direction: column-reverse; } }

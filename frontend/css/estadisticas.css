@@ -1,0 +1,62 @@
+.portada-inicio { min-height: 180px; grid-template-columns: 1.5fr 1fr; }
+.portada-inicio > div { padding: 28px 36px; }
+.portada-inicio .ceja { margin-bottom: 12px; }
+.portada-inicio h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.portada-inicio h2 br { display: none; }
+.portada-inicio p { margin-top: 12px; }
+.portada-inicio > img { min-height: 180px; max-height: 210px; }
+.resumen-lineal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0; padding: 22px 0; border: 1px solid var(--borde); background: white; border-radius: 9px; }
+.resumen-lineal > div { padding: 0 28px; border-right: 1px solid var(--borde); }
+.resumen-lineal > div:last-child { border: 0; }
+.resumen-lineal span { color: var(--morado); font-size: 1.875rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.resumen-lineal p { font-size: .875rem; color: var(--secundario); margin-top: 3px; }
+.rejilla-estadisticas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel-estadistica { min-width: 0; border: 1px solid var(--borde); border-radius: 10px; padding: 28px; background: white; }
+.panel-estadistica > header { margin-bottom: 26px; }
+.panel-estadistica h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; }
+.panel-estadistica header p { color: var(--secundario); font-size: .875rem; margin-top: 6px; }
+.figura-dona { display: flex; align-items: center; gap: 32px; margin: 0; min-height: 205px; }
+.dona { width: 190px; height: 190px; flex: 0 0 190px; display: grid; place-items: center; border-radius: 50%; transform: rotate(0deg); }
+.centro-dona { width: 136px; height: 136px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.centro-dona strong { font-size: 2.5rem; line-height: 1; color: var(--morado); font-weight: 600; letter-spacing: -.04em; }
+.centro-dona span { font-size: .8125rem; color: var(--secundario); margin-top: 8px; }
+.leyenda-dona { flex: 1; min-width: 0; }
+.fila-leyenda { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 10px; margin: 18px 0; font-size: .875rem; }
+.marca-leyenda { height: 9px; width: 9px; border-radius: 2px; }
+.fila-leyenda strong { color: var(--morado); font-weight: 600; }
+.nota-grafica { color: var(--secundario); font-size: .8125rem; line-height: 1.6; margin-top: 20px; }
+.barras-mensuales { display: flex; justify-content: space-around; align-items: stretch; gap: 16px; padding-top: 6px; }
+.columna-barra { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+.pista-barra { width: 100%; max-width: 42px; height: 170px; background: #f7f5fb; display: flex; align-items: flex-end; border-radius: 5px 5px 0 0; }
+.barra-mes { width: 100%; background: var(--morado); border-radius: 5px 5px 0 0; min-height: 0; }
+.columna-barra:last-child .barra-mes { background: var(--amarillo); }
+.valor-barra { font-size: .8125rem; color: var(--morado); font-weight: 600; margin-bottom: 9px; }
+.etiqueta-barra { font-size: .75rem; color: var(--secundario); margin-top: 10px; text-align: center; }
+.fila-categoria { margin: 22px 0; }
+.etiqueta-categoria { display: flex; justify-content: space-between; gap: 12px; font-size: .875rem; margin-bottom: 9px; }
+.etiqueta-categoria > span { text-transform: capitalize; }
+.etiqueta-categoria strong { color: var(--morado); font-weight: 600; }
+.pista-categoria { height: 8px; background: #f1eef7; border-radius: 3px; overflow: hidden; }
+.barra-categoria { display: block; height: 100%; background: #8173ae; border-radius: 3px; }
+.fila-categoria:first-child .barra-categoria { background: var(--morado); }
+.tabla-metricas td { padding: 17px 16px; }
+.tabla-metricas td:last-child { color: var(--morado); font-weight: 600; text-align: right; }
+@media (max-width: 1000px) {
+    .figura-dona { gap: 20px; flex-direction: column; }
+    .leyenda-dona { width: 100%; }
+    .panel-estadistica { padding: 24px; }
+}
+@media (max-width: 700px) {
+    .rejilla-estadisticas { grid-template-columns: 1fr; gap: 18px; }
+    .figura-dona { flex-direction: row; }
+    .resumen-lineal { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+    .resumen-lineal > div:nth-child(2) { border: 0; }
+    .portada-inicio { grid-template-columns: 1fr; }
+    .portada-inicio > img { display: none; }
+}
+@media (max-width: 430px) {
+    .figura-dona { flex-direction: column; }
+    .resumen-lineal > div { padding: 0 20px; }
+    .portada-inicio > div { padding: 28px; }
+    .barras-mensuales { gap: 10px; }
+}

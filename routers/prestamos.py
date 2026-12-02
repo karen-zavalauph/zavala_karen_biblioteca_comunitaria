@@ -45,18 +45,23 @@ def crear_prestamo(
         )
 
     lector = conexion.execute(
-        "SELECT id FROM Lector WHERE id = ?",
+        "SELECT id, activo FROM Lector WHERE id = ?",
         (datos.lector_id,),
     ).fetchone()
     if lector is None:
         raise HTTPException(status_code=404, detail="Lector no encontrado")
 
+    if not lector["activo"]:
+        raise HTTPException(status_code=409, detail="El lector esta inactivo")
+
     ejemplar = conexion.execute(
-        "SELECT estado FROM Ejemplar WHERE id = ?",
+        "SELECT e.estado, e.activo, l.activo AS libro_activo FROM Ejemplar e JOIN Libro l ON l.id = e.libro_id WHERE e.id = ?",
         (datos.ejemplar_id,),
     ).fetchone()
     if ejemplar is None:
         raise HTTPException(status_code=404, detail="Ejemplar no encontrado")
+    if not ejemplar["activo"] or not ejemplar["libro_activo"]:
+        raise HTTPException(status_code=409, detail="El ejemplar o su libro esta inactivo")
     if ejemplar["estado"] != "disponible":
         raise HTTPException(
             status_code=409,

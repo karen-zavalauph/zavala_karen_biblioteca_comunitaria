@@ -1,5 +1,7 @@
 import sqlite3
 
+from esquemas import EstadoEntrada
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import Response
 
@@ -64,6 +66,8 @@ def eliminar_autor(
 ):
     try:
         eliminado= AutorRepositorio(conexion).eliminar(autor_id)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
     except sqlite3.IntegrityError:
         raise HTTPException(
             status_code=409,
@@ -72,3 +76,17 @@ def eliminar_autor(
     if not eliminado:
         raise HTTPException(status_code=404, detail="Autor no encontrado")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@router.patch("/{autor_id}/estado", response_model=AutorRespuesta)
+def cambiar_estado_autor(
+    autor_id: int,
+    datos: EstadoEntrada,
+    conexion: sqlite3.Connection = Depends(get_db),
+):
+    try:
+        registro = AutorRepositorio(conexion).cambiar_estado(autor_id, datos.activo)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error))
+    if registro is None:
+        raise HTTPException(status_code=404, detail="Autor no encontrado")
+    return registro

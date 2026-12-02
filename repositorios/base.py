@@ -2,6 +2,7 @@ class RepositorioBase:
     tabla = ""
     modelo = None
     columnas = {}
+    usa_estado = False
 
     def __init__(self, conexion):
         self.conexion = conexion
@@ -14,17 +15,19 @@ class RepositorioBase:
         for columna, atributo in self.columnas.items():
             datos[atributo] = fila[columna]
 
+        if self.usa_estado:
+            datos["activo"] = bool(fila["activo"])
         return self.modelo(**datos)
 
     def listar(self):
-        columnas_sql = ", ".join(["id", *self.columnas.keys()])
+        columnas_sql = ", ".join(["id", *self.columnas.keys()] + (["activo"] if self.usa_estado else []))
         filas = self.conexion.execute(
             f"SELECT {columnas_sql} FROM {self.tabla}"
         ).fetchall()
         return [self._convertir(fila) for fila in filas]
 
     def obtener(self, registro_id):
-        columnas_sql = ", ".join(["id", *self.columnas.keys()])
+        columnas_sql = ", ".join(["id", *self.columnas.keys()] + (["activo"] if self.usa_estado else []))
         fila = self.conexion.execute(
             f"SELECT {columnas_sql} FROM {self.tabla} WHERE id = ?",
             (registro_id,),
@@ -68,7 +71,32 @@ class RepositorioBase:
             return None
         return self.obtener(registro_id)
 
+    def cambiar_estado(self, registro_id, activo):
+        if self.obtener(registro_id) is None:
+            return None
+
+        # No se archivan recursos que aun tienen prestamos sin devolver.
+        consultas = {
+            "Lector": "SELECT 1 FROM Prestamo WHERE lector_id = ? AND fecha_devolucion IS NULL",
+            "Ejemplar": "SELECT 1 FROM Prestamo WHERE ejemplar_id = ? AND fecha_devolucion IS NULL",
+            "Libro": "SELECT 1 FROM Prestamo p JOIN Ejemplar e ON e.id = p.ejemplar_id WHERE e.libro_id = ? AND p.fecha_devolucion IS NULL",
+        }
+        if not activo and self.tabla in consultas:
+            pendiente = self.conexion.execute(consultas[self.tabla], (registro_id,)).fetchone()
+            if pendiente:
+                raise ValueError("Registra las devoluciones pendientes antes de desactivar este registro")
+
+        self.conexion.execute(
+            f"UPDATE {self.tabla} SET activo = ? WHERE id = ?",
+            (int(activo), registro_id),
+        )
+        self.conexion.commit()
+        return self.obtener(registro_id)
+
     def eliminar(self, registro_id):
+        if self.usa_estado:
+            return self.cambiar_estado(registro_id, False) is not None
+
         cursor = self.conexion.execute(
             f"DELETE FROM {self.tabla} WHERE id = ?",
             (registro_id,),
