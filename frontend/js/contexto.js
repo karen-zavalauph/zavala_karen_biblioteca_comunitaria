@@ -28,12 +28,10 @@ export const tablaMultas = document.getElementById("tabla-multas");
 export const mensajeMultas = document.getElementById("mensaje-multas");
 
 export const estado = {
+    autoresCargados: [],
     librosCargados: [],
-    libroEditandoId: null,
     ejemplaresCargados: [],
-    ejemplarEditandoId: null,
     lectoresCargados: [],
-    lectorEditandoId: null,
     prestamosCargados: [],
     prestamoSeleccionadoParaDevolucion: null,
     multasCargadas: []

@@ -1,3 +1,4 @@
+import { marcarGuardando } from "./dialogos.js";
 import { token, tablaPrestamos, mensajePrestamos, selectorEjemplarPrestamo, selectorLectorPrestamo, estado } from "./contexto.js";
 import { cargarIndicadores } from "./indicadores.js";
 
@@ -129,7 +130,7 @@ export async function cargarSelectoresPrestamo() {
         );
 
         ejemplares
-            .filter((ejemplar) => ejemplar.estado === "disponible")
+            .filter((ejemplar) => ejemplar.activo && ejemplar.estado === "disponible" && estado.librosCargados.some(libro => libro.id === ejemplar.libro_id && libro.activo))
             .forEach((ejemplar) => {
                 selectorEjemplarPrestamo.appendChild(
                     new Option(
@@ -143,7 +144,7 @@ export async function cargarSelectoresPrestamo() {
             new Option("Selecciona un lector", "")
         );
 
-        lectores.forEach((lector) => {
+        lectores.filter(lector => lector.activo).forEach((lector) => {
             selectorLectorPrestamo.appendChild(
                 new Option(
                     `${lector.nombre} — ${lector.identificacion}`,
@@ -175,6 +176,11 @@ document
     .getElementById("formulario-prestamo")
     .addEventListener("submit", async (evento) => {
         evento.preventDefault();
+        const dialogo = document.getElementById("modal-prestamo");
+        if (dialogo.dataset.guardando === "si") return;
+        marcarGuardando(dialogo, true);
+        const mensajeFormulario = document.getElementById("mensaje-formulario-prestamo");
+        mensajeFormulario.textContent = "Registrando préstamo...";
 
         const nuevoPrestamo = {
             ejemplar_id: Number(selectorEjemplarPrestamo.value),
@@ -212,6 +218,7 @@ document
             }
 
             evento.target.reset();
+            dialogo.close();
             await cargarPrestamos();
             await cargarSelectoresPrestamo();
             await cargarIndicadores();
@@ -219,6 +226,15 @@ document
             mensajePrestamos.textContent =
                 `Préstamo ${resultado.id} registrado correctamente.`;
         } catch (error) {
-            mensajePrestamos.textContent = error.message;
+            mensajeFormulario.textContent = error.message;
+        } finally {
+            marcarGuardando(dialogo, false);
         }
     });
+
+document.querySelector('[data-nuevo="prestamo"]').addEventListener("click", async () => {
+    await cargarSelectoresPrestamo();
+    document.getElementById("formulario-prestamo").reset();
+    document.getElementById("mensaje-formulario-prestamo").textContent = "";
+    document.getElementById("modal-prestamo").showModal();
+});

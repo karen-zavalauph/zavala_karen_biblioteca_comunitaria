@@ -45,3 +45,5 @@
     .presentacion-texto p, .pie-presentacion { display: none; }
     .acceso-login { padding: 44px 20px; }
 }
+/* Solo el monograma UPH, sin el nombre extendido de la universidad. */
+.logo-login { width: 76px; height: 76px; padding: 10px; }

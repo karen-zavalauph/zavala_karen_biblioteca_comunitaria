@@ -9,8 +9,7 @@
 <body class="pagina-dashboard">
 
     <nav class="menu-superior" aria-label="Menú principal">
-        <div class="marca-menu"><img src="/frontend/logo-uph.svg" alt="Universidad Politécnica de Honduras" width="220" height="67"><span>Biblioteca Comunitaria</span></div>
-        <p class="etiqueta-menu">ADMINISTRACIÓN</p>
+        <div class="marca-menu"><img src="/frontend/logo-uph.svg" alt="UPH" width="60" height="60"><span>Biblioteca Comunitaria</span></div>
 
         <div class="enlaces-menu">
             <a href="#inicio"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Inicio</span></a>
@@ -32,56 +31,36 @@
                     <p class="ceja">BIBLIOTECA COMUNITARIA</p>
                     <h1>Panel de administración</h1>
                 </div>
-                
+
             </header>
 
             <section id="inicio" class="seccion-inicio vista-modulo activa">
                 <div class="portada-inicio">
-                    <div><span class="ceja">INICIO</span><h2>Tu biblioteca,<br>en perspectiva.</h2><p>Resumen de la biblioteca comunitaria</p></div>
+                    <div><span class="ceja">INICIO</span><h2>Tu biblioteca, en perspectiva.</h2><p>Resumen de la biblioteca comunitaria</p></div>
                     <img src="/frontend/fondo-biblioteca-dashboard.jpg" alt="Interior de la biblioteca" width="480" height="280">
                 </div>
-                <h3 class="titulo-resumen">Resumen de la biblioteca</h3>
-
-                <div class="rejilla-kpi">
-                    <article class="tarjeta-kpi"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2Z"/></svg>
-                        <h3>Libros registrados</h3>
-                        <p id="kpi-libros">—</p>
-                    </article>
-
-                    <article class="tarjeta-kpi"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M16 21H5a2 2 0 0 1-2-2V8M12 7h5M12 11h5"/></svg>
-                        <h3>Ejemplares disponibles</h3>
-                        <p id="kpi-ejemplares-disponibles">—</p>
-                    </article>
-
-                    <article class="tarjeta-kpi"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v2"/></svg>
-                        <h3>Lectores registrados</h3>
-                        <p id="kpi-lectores">—</p>
-                    </article>
-
-                    <article class="tarjeta-kpi"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18m-13 5 3 2 5-4"/></svg>
-                        <h3>Préstamos activos</h3>
-                        <p id="kpi-prestamos-activos">—</p>
-                    </article>
+                <p id="mensaje-inicio" role="status" aria-live="polite"></p>
+                <div class="resumen-lineal" aria-label="Resumen de la biblioteca">
+                    <div><span id="kpi-libros">—</span><p>Libros activos</p></div>
+                    <div><span id="kpi-ejemplares-disponibles">—</span><p>Ejemplares disponibles</p></div>
+                    <div><span id="kpi-lectores">—</span><p>Lectores activos</p></div>
+                    <div><span id="kpi-prestamos-activos">—</span><p>Préstamos en curso</p></div>
+                </div>
+                <div class="rejilla-estadisticas">
+                    <article class="panel-estadistica"><header><h3>Disponibilidad del catálogo</h3><p>Distribución de los ejemplares activos</p></header><div id="grafica-disponibilidad" class="contenido-dona"></div></article>
+                    <article class="panel-estadistica"><header><h3>Movimiento de préstamos</h3><p>Registros de los últimos seis meses</p></header><div id="grafica-prestamos" class="contenido-barras"></div></article>
+                    <article class="panel-estadistica"><header><h3>Catálogo por categoría</h3><p>Las cinco categorías con más libros activos</p></header><div id="grafica-categorias" class="contenido-categorias"></div></article>
+                    <article class="panel-estadistica"><header><h3>La biblioteca en cifras</h3><p>Indicadores calculados a partir de tus registros</p></header><div class="tabla-contenedor"><table class="tabla-metricas"><thead><tr><th scope="col">Indicador</th><th scope="col">Valor</th></tr></thead><tbody id="tabla-metricas"></tbody></table></div></article>
                 </div>
             </section>
 
             <section id="autores" class="seccion-modulo vista-modulo">
                 <header class="encabezado-modulo"><h2>Autores</h2><p>Los nombres detrás de cada historia.</p></header>
 
-                <form id="formulario-autor" class="formulario-modulo">
-<h3 class="titulo-formulario">Datos del autor</h3>
-                    <label for="nombre-autor">Nombre del autor</label>
-                    <input
-                        id="nombre-autor"
-                        name="nombre-autor"
-                        type="text"
-                        required
-                        maxlength="150"
-                    >
-                    <button type="submit">Agregar autor</button>
-                </form>
+                <div class="acciones-modulo"><button type="button" data-nuevo="autor"><span aria-hidden="true">+</span> Nuevo autor</button></div>
 
-                <p id="mensaje" role="status"></p>
+                <div class="barra-listado"><div class="busqueda-autores"><label for="buscar-autor">Buscar autor</label><input id="buscar-autor" type="search" placeholder="Nombre del autor"></div><div class="filtro-estado"><label for="filtrar-autor">Estado del registro</label><select id="filtrar-autor"><option value="activos">Activos</option><option value="inactivos">Inactivos</option><option value="todos">Todos</option></select></div></div>
+<p id="mensaje" role="status"></p>
 
                 <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Listado de autores">
                     <table>
@@ -89,7 +68,7 @@
                             <tr>
                                 <th scope="col">ID</th>
                                 <th scope="col">Nombre del autor</th>
-                                <th scope="col">Acciones</th>
+                                <th scope="col">Estado</th><th scope="col">Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="tabla-autores"></tbody>
@@ -100,49 +79,12 @@
             <section class="seccion-modulo modulo-libros vista-modulo" id="libros">
     <header class="encabezado-modulo"><h2>Libros</h2><p>El catálogo que da vida a la biblioteca.</p></header>
 
-    <form id="formulario-libro" class="formulario-modulo">
-<h3 class="titulo-formulario">Datos del libro</h3>
-        <div class="rejilla-formulario-libro">
-            <div>
-                <label for="libro-titulo">Título</label>
-                <input id="libro-titulo" name="titulo" type="text" required>
-            </div>
+    <div class="acciones-modulo"><button type="button" data-nuevo="libro"><span aria-hidden="true">+</span> Nuevo libro</button></div>
 
-            <div>
-                <label for="libro-isbn">ISBN</label>
-                <input id="libro-isbn" name="isbn" type="text" required>
-            </div>
-
-            <div>
-                <label for="libro-autor">Autor</label>
-                <select id="libro-autor" name="autor_id" required>
-                    <option value="">Selecciona un autor</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="libro-categoria">Categoría</label>
-                <input id="libro-categoria" name="categoria" type="text" required>
-            </div>
-
-            <div>
-                <label for="libro-anio">Año</label>
-                <input id="libro-anio" name="anio" type="number" required>
-            </div>
-
-            <div>
-                <label for="libro-editorial">Editorial</label>
-                <input id="libro-editorial" name="editorial" type="text" required>
-            </div>
-        </div>
-
-        <button type="submit">Agregar libro</button>
-    </form>
-
-    <div class="busqueda-libros">
+    <div class="barra-listado"><div class="busqueda-libros">
         <label for="buscar-libro">Buscar libro</label>
         <input id="buscar-libro" type="search" placeholder="Buscar por título o ISBN">
-    </div>
+    </div><div class="filtro-estado"><label for="filtrar-libro">Estado del registro</label><select id="filtrar-libro"><option value="activos">Activos</option><option value="inactivos">Inactivos</option><option value="todos">Todos</option></select></div></div>
 
     <p id="mensaje-libros" role="status"></p>
 
@@ -154,11 +96,11 @@
                     <th scope="col">Portada</th>
                     <th scope="col">Título</th>
                     <th scope="col">ISBN</th>
-                    <th scope="col">Autor ID</th>
+                    <th scope="col">Autor</th>
                     <th scope="col">Categoría</th>
                     <th scope="col">Año</th>
                     <th scope="col">Editorial</th>
-                    <th scope="col">Acciones</th>
+                    <th scope="col">Estado</th><th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody id="tabla-libros"></tbody>
@@ -169,37 +111,12 @@
             <section class="seccion-modulo modulo-ejemplares vista-modulo" id="ejemplares">
     <header class="encabezado-modulo"><h2>Ejemplares</h2><p>Cada copia, con su lugar y su estado.</p></header>
 
-    <form id="formulario-ejemplar" class="formulario-modulo">
-<h3 class="titulo-formulario">Datos del ejemplar</h3>
-        <div class="rejilla-formulario-ejemplar">
-            <div>
-                <label for="ejemplar-libro">Libro</label>
-                <select id="ejemplar-libro" required>
-                    <option value="">Selecciona un libro</option>
-                </select>
-            </div>
+    <div class="acciones-modulo"><button type="button" data-nuevo="ejemplar"><span aria-hidden="true">+</span> Nuevo ejemplar</button></div>
 
-            <div>
-                <label for="ejemplar-codigo">Código</label>
-                <input id="ejemplar-codigo" type="text" required>
-            </div>
-
-            <div>
-                <label for="ejemplar-estado">Estado</label>
-                <select id="ejemplar-estado" required>
-                    <option value="disponible">Disponible</option>
-                    <option value="dañado">Dañado</option>
-                </select>
-            </div>
-        </div>
-
-        <button type="submit">Agregar ejemplar</button>
-    </form>
-
-    <div class="busqueda-ejemplares">
+    <div class="barra-listado"><div class="busqueda-ejemplares">
         <label for="buscar-ejemplar">Buscar ejemplar por código</label>
         <input id="buscar-ejemplar" type="search" placeholder="Escribe el código">
-    </div>
+    </div><div class="filtro-estado"><label for="filtrar-ejemplar">Estado del registro</label><select id="filtrar-ejemplar"><option value="activos">Activos</option><option value="inactivos">Inactivos</option><option value="todos">Todos</option></select></div></div>
 
     <p id="mensaje-ejemplares" role="status"></p>
 
@@ -210,8 +127,8 @@
                     <th scope="col">ID</th>
                     <th scope="col">Libro</th>
                     <th scope="col">Código</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col">Acciones</th>
+                    <th scope="col">Disponibilidad</th>
+                    <th scope="col">Estado</th><th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody id="tabla-ejemplares"></tbody>
@@ -226,32 +143,12 @@
             <section class="seccion-modulo modulo-lectores vista-modulo" id="lectores">
     <header class="encabezado-modulo"><h2>Lectores</h2><p>La comunidad que comparte el conocimiento.</p></header>
 
-    <form id="formulario-lector" class="formulario-modulo">
-<h3 class="titulo-formulario">Datos del lector</h3>
-        <div class="rejilla-formulario-lector">
-            <div>
-                <label for="lector-nombre">Nombre</label>
-                <input id="lector-nombre" type="text" required>
-            </div>
+    <div class="acciones-modulo"><button type="button" data-nuevo="lector"><span aria-hidden="true">+</span> Nuevo lector</button></div>
 
-            <div>
-                <label for="lector-identificacion">Identificación</label>
-                <input id="lector-identificacion" type="text" required>
-            </div>
-
-            <div>
-                <label for="lector-telefono">Teléfono</label>
-                <input id="lector-telefono" type="tel" required>
-            </div>
-        </div>
-
-        <button type="submit">Agregar lector</button>
-    </form>
-
-    <div class="busqueda-lectores">
+    <div class="barra-listado"><div class="busqueda-lectores">
         <label for="buscar-lector">Buscar lector</label>
         <input id="buscar-lector" type="search" placeholder="Nombre o identificación">
-    </div>
+    </div><div class="filtro-estado"><label for="filtrar-lector">Estado del registro</label><select id="filtrar-lector"><option value="activos">Activos</option><option value="inactivos">Inactivos</option><option value="todos">Todos</option></select></div></div>
 
     <p id="mensaje-lectores" role="status"></p>
 
@@ -263,7 +160,7 @@
                     <th scope="col">Nombre</th>
                     <th scope="col">Identificación</th>
                     <th scope="col">Teléfono</th>
-                    <th scope="col">Acciones</th>
+                    <th scope="col">Estado</th><th scope="col">Acciones</th>
                 </tr>
             </thead>
             <tbody id="tabla-lectores"></tbody>
@@ -276,36 +173,7 @@
             <section class="seccion-modulo modulo-prestamos vista-modulo" id="prestamos">
     <header class="encabezado-modulo"><h2>Préstamos</h2><p>Un seguimiento claro de cada préstamo.</p></header>
 
-    <form id="formulario-prestamo" class="formulario-modulo">
-<h3 class="titulo-formulario">Datos del préstamo</h3>
-        <div class="rejilla-formulario-prestamo">
-            <div>
-                <label for="prestamo-ejemplar">Ejemplar disponible</label>
-                <select id="prestamo-ejemplar" required>
-                    <option value="">Selecciona un ejemplar</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="prestamo-lector">Lector</label>
-                <select id="prestamo-lector" required>
-                    <option value="">Selecciona un lector</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="prestamo-fecha">Fecha del préstamo</label>
-                <input id="prestamo-fecha" type="date" required>
-            </div>
-
-            <div>
-                <label for="prestamo-limite">Fecha límite</label>
-                <input id="prestamo-limite" type="date" required>
-            </div>
-        </div>
-
-        <button type="submit">Registrar préstamo</button>
-    </form>
+    <div class="acciones-modulo"><button type="button" data-nuevo="prestamo"><span aria-hidden="true">+</span> Registrar préstamo</button></div>
 
     <div class="busqueda-prestamos">
         <label for="buscar-prestamo">Buscar préstamo</label>
@@ -398,6 +266,174 @@
 
         </section>
     </main>
+
+    <dialog id="modal-autor" class="modal-crud" aria-labelledby="titulo-modal-autor">
+        <header class="cabecera-modal"><div><span class="ceja">BIBLIOTECA COMUNITARIA</span><h2 id="titulo-modal-autor">Nuevo autor</h2><p>Completa los datos del registro.</p></div><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar formulario">×</button></header>
+        <form id="formulario-autor" class="formulario-modal">
+<div class="campos-modal">
+
+                    <label for="nombre-autor">Nombre del autor</label>
+                    <input
+                        id="nombre-autor"
+                        name="nombre-autor"
+                        type="text"
+                        required
+                        maxlength="150"
+                    >
+
+                <p id="mensaje-formulario-autor" role="status" aria-live="polite"></p>
+            </div>
+<footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="submit">Guardar</button></footer>
+        </form>
+    </dialog>
+    <dialog id="modal-libro" class="modal-crud" aria-labelledby="titulo-modal-libro">
+        <header class="cabecera-modal"><div><span class="ceja">BIBLIOTECA COMUNITARIA</span><h2 id="titulo-modal-libro">Nuevo libro</h2><p>Completa los datos del registro.</p></div><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar formulario">×</button></header>
+        <form id="formulario-libro" class="formulario-modal">
+<div class="campos-modal">
+
+        <div class="rejilla-formulario-libro">
+            <div>
+                <label for="libro-titulo">Título</label>
+                <input id="libro-titulo" name="titulo" type="text" required>
+            </div>
+
+            <div>
+                <label for="libro-isbn">ISBN</label>
+                <input id="libro-isbn" name="isbn" type="text" required>
+            </div>
+
+            <div>
+                <label for="libro-autor">Autor</label>
+                <select id="libro-autor" name="autor_id" required>
+                    <option value="">Selecciona un autor</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="libro-categoria">Categoría</label>
+                <input id="libro-categoria" name="categoria" type="text" required>
+            </div>
+
+            <div>
+                <label for="libro-anio">Año</label>
+                <input id="libro-anio" name="anio" type="number" required>
+            </div>
+
+            <div>
+                <label for="libro-editorial">Editorial</label>
+                <input id="libro-editorial" name="editorial" type="text" required>
+            </div>
+        </div>
+
+
+    <p id="mensaje-formulario-libro" role="status" aria-live="polite"></p>
+            </div>
+<footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="submit">Guardar</button></footer>
+        </form>
+    </dialog>
+    <dialog id="modal-ejemplar" class="modal-crud" aria-labelledby="titulo-modal-ejemplar">
+        <header class="cabecera-modal"><div><span class="ceja">BIBLIOTECA COMUNITARIA</span><h2 id="titulo-modal-ejemplar">Nuevo ejemplar</h2><p>Completa los datos del registro.</p></div><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar formulario">×</button></header>
+        <form id="formulario-ejemplar" class="formulario-modal">
+<div class="campos-modal">
+
+        <div class="rejilla-formulario-ejemplar">
+            <div>
+                <label for="ejemplar-libro">Libro</label>
+                <select id="ejemplar-libro" required>
+                    <option value="">Selecciona un libro</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="ejemplar-codigo">Código</label>
+                <input id="ejemplar-codigo" type="text" required>
+            </div>
+
+            <div>
+                <label for="ejemplar-estado">Estado</label>
+                <select id="ejemplar-estado" required>
+                    <option value="disponible">Disponible</option>
+                    <option value="dañado">Dañado</option>
+                </select>
+            </div>
+        </div>
+
+
+    <p id="mensaje-formulario-ejemplar" role="status" aria-live="polite"></p>
+            </div>
+<footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="submit">Guardar</button></footer>
+        </form>
+    </dialog>
+    <dialog id="modal-lector" class="modal-crud" aria-labelledby="titulo-modal-lector">
+        <header class="cabecera-modal"><div><span class="ceja">BIBLIOTECA COMUNITARIA</span><h2 id="titulo-modal-lector">Nuevo lector</h2><p>Completa los datos del registro.</p></div><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar formulario">×</button></header>
+        <form id="formulario-lector" class="formulario-modal">
+<div class="campos-modal">
+
+        <div class="rejilla-formulario-lector">
+            <div>
+                <label for="lector-nombre">Nombre</label>
+                <input id="lector-nombre" type="text" required>
+            </div>
+
+            <div>
+                <label for="lector-identificacion">Identificación</label>
+                <input id="lector-identificacion" type="text" required>
+            </div>
+
+            <div>
+                <label for="lector-telefono">Teléfono</label>
+                <input id="lector-telefono" type="tel" required>
+            </div>
+        </div>
+
+
+    <p id="mensaje-formulario-lector" role="status" aria-live="polite"></p>
+            </div>
+<footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="submit">Guardar</button></footer>
+        </form>
+    </dialog>
+    <dialog id="modal-prestamo" class="modal-crud" aria-labelledby="titulo-modal-prestamo">
+        <header class="cabecera-modal"><div><span class="ceja">BIBLIOTECA COMUNITARIA</span><h2 id="titulo-modal-prestamo">Registrar préstamo</h2><p>Completa los datos del registro.</p></div><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar formulario">×</button></header>
+        <form id="formulario-prestamo" class="formulario-modal">
+<div class="campos-modal">
+
+        <div class="rejilla-formulario-prestamo">
+            <div>
+                <label for="prestamo-ejemplar">Ejemplar disponible</label>
+                <select id="prestamo-ejemplar" required>
+                    <option value="">Selecciona un ejemplar</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="prestamo-lector">Lector</label>
+                <select id="prestamo-lector" required>
+                    <option value="">Selecciona un lector</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="prestamo-fecha">Fecha del préstamo</label>
+                <input id="prestamo-fecha" type="date" required>
+            </div>
+
+            <div>
+                <label for="prestamo-limite">Fecha límite</label>
+                <input id="prestamo-limite" type="date" required>
+            </div>
+        </div>
+
+
+    <p id="mensaje-formulario-prestamo" role="status" aria-live="polite"></p>
+            </div>
+<footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="submit">Guardar</button></footer>
+        </form>
+    </dialog>
+    <dialog id="modal-confirmacion" class="modal-crud modal-confirmacion" aria-labelledby="titulo-confirmacion" aria-describedby="detalle-confirmacion">
+        <header class="cabecera-modal"><h2 id="titulo-confirmacion">Cambiar estado</h2><button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar confirmación">×</button></header>
+        <p id="detalle-confirmacion"></p>
+        <footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="button" id="aceptar-confirmacion">Desactivar</button></footer>
+    </dialog>
 
     <script type="module" src="/frontend/dashboard.js"></script>
 </body>

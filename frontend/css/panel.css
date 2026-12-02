@@ -1,27 +1,4 @@
-/* Estructura del panel y navegacion. */
-.pagina-dashboard .menu-superior {
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: 252px;
-    padding: 36px 20px 24px;
-    background: white;
-    border-right: 1px solid var(--borde);
-    z-index: 10;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
-.marca-menu { padding: 0 10px 30px; border-bottom: 1px solid var(--borde); }
-.marca-menu img { display: block; width: 100%; height: auto; }
-.marca-menu > span { display: block; color: var(--morado); font-size: .8125rem; font-weight: 600; margin-top: 24px; }
-.etiqueta-menu { color: var(--secundario); font-size: .6875rem; letter-spacing: .12em; font-weight: 600; margin: 30px 14px 14px; }
-.enlaces-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.enlaces-menu a { display: flex; align-items: center; gap: 13px; padding: 12px 14px; min-height: 46px; color: var(--secundario); text-decoration: none; font-size: .9375rem; font-weight: 500; border-radius: 7px; border-left: 3px solid transparent; transition: background .18s, color .18s; }
-.enlaces-menu a:hover { background: var(--fondo); color: var(--morado); }
-.enlaces-menu a.activo { background: var(--suave); color: var(--morado); border-left-color: var(--amarillo); font-weight: 650; }
-#cerrar-sesion { margin-top: auto; justify-content: flex-start; color: var(--secundario); background: white; border-top: 1px solid var(--borde); border-radius: 0; padding: 22px 17px 0; }
-#cerrar-sesion:hover { color: var(--morado); }
-.pagina-dashboard .contenedor { margin-left: 252px; padding: 0 clamp(24px, 3.8vw, 64px) 48px; }
+/* Contenido y secciones del panel; la barra superior vive en navegacion.css. */
 .pagina-dashboard .tarjeta { max-width: 1440px; margin: 0 auto; }
 .encabezado-panel { padding: 30px 0 26px; margin-bottom: 36px; border-bottom: 1px solid var(--borde); }
 .encabezado-panel .ceja { font-size: .6875rem; color: var(--secundario); margin-bottom: 5px; }
@@ -29,49 +6,13 @@
 .vista-modulo { display: none; }
 .vista-modulo.activa { display: block; animation: aparecer .2s ease-out; }
 @keyframes aparecer { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-.encabezado-modulo { margin-bottom: 28px; }
 .encabezado-modulo h2 { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.2; font-weight: 600; }
 .encabezado-modulo p { color: var(--secundario); margin-top: 10px; }
-.portada-inicio { display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; background: var(--morado); border-radius: 10px; min-height: 310px; }
-.portada-inicio > div { padding: clamp(28px, 3vw, 48px); align-self: center; }
-.portada-inicio .ceja { color: var(--amarillo); margin-bottom: 22px; }
-.portada-inicio h2 { color: white; font-size: clamp(2.1rem, 3.2vw, 3.25rem); letter-spacing: -.04em; font-weight: 500; line-height: 1.12; }
-.portada-inicio p { color: #ded9ef; margin-top: 22px; font-size: .9375rem; }
-.portada-inicio > img { width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
-.titulo-resumen { font-weight: 600; font-size: 1rem; margin: 36px 0 18px; }
-.rejilla-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.tarjeta-kpi { position: relative; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--borde); border-radius: 9px; background: white; }
-.tarjeta-kpi > .icono { color: var(--morado); margin-bottom: 28px; width: 24px; height: 24px; }
-.tarjeta-kpi h3 { order: 2; font-size: .875rem; font-weight: 400; color: var(--secundario); margin-top: 6px; }
-.tarjeta-kpi p { color: var(--morado); font-size: 2.25rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-@media (min-width: 1600px) { .portada-inicio { min-height: 360px; } }
-@media (max-width: 1150px) { .rejilla-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pagina-dashboard .menu-superior { width: 224px; } .pagina-dashboard .contenedor { margin-left: 224px; } }
-@media (max-width: 860px) {
-    .pagina-dashboard .menu-superior { position: sticky; top: 0; width: 100%; padding: 12px 18px 0; overflow: visible; border-right: 0; border-bottom: 1px solid var(--borde); }
-    .marca-menu { padding: 0 0 12px; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .marca-menu img { width: 150px; }
-    .marca-menu > span { margin: 0; font-size: .75rem; }
-    .etiqueta-menu { display: none; }
-    .enlaces-menu { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 10px; align-items: center; }
-    .enlaces-menu a { flex-shrink: 0; gap: 7px; padding: 9px 12px; border-left: 0; border-bottom: 3px solid transparent; min-height: 42px; font-size: .875rem; }
-    .enlaces-menu a.activo { border-bottom-color: var(--amarillo); }
-    .enlaces-menu .icono { width: 18px; height: 18px; }
-    #cerrar-sesion { margin: 0 0 0 auto; padding: 9px 12px; border: 0; white-space: nowrap; min-height: 42px; font-size: .875rem; flex-shrink: 0; }
-    .pagina-dashboard .contenedor { margin-left: 0; padding: 0 24px 40px; }
-    .encabezado-panel { padding: 22px 0; margin-bottom: 28px; }
-}
-@media (max-width: 560px) {
-    .pagina-dashboard .contenedor { padding: 0 16px 32px; }
-    .marca-menu > span { max-width: 100px; text-align: right; }
-    .portada-inicio { grid-template-columns: 1fr; }
-    .portada-inicio > div { padding: 30px 26px; }
-    .portada-inicio > img { height: 150px; min-height: 0; }
-    .portada-inicio h2 { font-size: 2.25rem; }
-    .portada-inicio .ceja { margin-bottom: 16px; }
-    .portada-inicio p { margin-top: 16px; }
-    .rejilla-kpi { gap: 10px; }
-    .tarjeta-kpi { padding: 18px; }
-    .tarjeta-kpi > .icono { margin-bottom: 22px; }
-    .tarjeta-kpi p { font-size: 2rem; }
-    .encabezado-modulo h2 { font-size: 2rem; }
-}
+.portada-inicio { display: grid; overflow: hidden; background: var(--morado); border-radius: 10px; }
+.portada-inicio > div { align-self: center; }
+.portada-inicio .ceja { color: var(--amarillo); }
+.portada-inicio h2 { color: white; letter-spacing: -.04em; font-weight: 500; line-height: 1.12; }
+.portada-inicio p { color: #ded9ef; font-size: .9375rem; }
+.portada-inicio > img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) { .encabezado-panel { padding: 22px 0; margin-bottom: 28px; } }
+@media (max-width: 560px) { .encabezado-modulo h2 { font-size: 2rem; } }

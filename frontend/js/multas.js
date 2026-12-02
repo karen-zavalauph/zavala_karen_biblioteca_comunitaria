@@ -1,3 +1,4 @@
+import { cargarIndicadores } from "./indicadores.js";
 import { token, tablaMultas, mensajeMultas, estado } from "./contexto.js";
 
 export async function cargarMultas() {
@@ -146,6 +147,7 @@ tablaMultas.addEventListener("click", async (evento) => {
         }
 
         await cargarMultas();
+        await cargarIndicadores();
         mensajeMultas.textContent = "Multa marcada como pagada.";
     } catch (error) {
         mensajeMultas.textContent = error.message;
