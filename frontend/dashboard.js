@@ -3,7 +3,7 @@ import { token } from "./js/contexto.js";
 import { cargarAutores } from "./js/autores.js";
 import { cargarIndicadores } from "./js/indicadores.js";
 import { cargarLibros, cargarAutoresEnSelector } from "./js/libros.js";
-import { cargarEjemplares } from "./js/ejemplares.js";
+import { cargarEjemplares, cargarLibrosEnSelector } from "./js/ejemplares.js";
 import { cargarLectores } from "./js/lectores.js";
 import { cargarPrestamos, cargarSelectoresPrestamo } from "./js/prestamos.js";
 import { cargarMultas } from "./js/multas.js";
@@ -17,6 +17,7 @@ if (!token) {
     cargarAutores();
     cargarIndicadores();
     cargarAutoresEnSelector();
+    cargarLibrosEnSelector();
     cargarLibros()
     cargarLibros()
     .then(() => cargarEjemplares())
