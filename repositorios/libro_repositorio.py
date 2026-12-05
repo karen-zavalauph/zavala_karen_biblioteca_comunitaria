@@ -13,3 +13,8 @@ class LibroRepositorio(RepositorioBase):
         "anio": "anio",
         "editorial": "editorial",
     }
+
+    def obtener_estado(self, registro_id):
+        return self.conexion.execute(
+            "SELECT activo FROM Libro WHERE id = ?", (registro_id,)
+        ).fetchone()

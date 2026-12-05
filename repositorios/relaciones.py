@@ -1,13 +1,19 @@
 from fastapi import HTTPException
 
+from repositorios.autor_repositorio import AutorRepositorio
+from repositorios.ejemplar_repositorio import EjemplarRepositorio
+
 
 def validar_relacion_activa(conexion, tabla, registro_id, anterior_id=None):
-    # Los nombres de tabla los proporcionan exclusivamente los routers.
-    if tabla not in ("Autor", "Libro"):
+    if tabla == "Autor":
+        repositorio = AutorRepositorio(conexion)
+        registro = repositorio.obtener_estado(registro_id)
+    elif tabla == "Libro":
+        repositorio = EjemplarRepositorio(conexion)
+        registro = repositorio.obtener_estado_libro(registro_id)
+    else:
         raise ValueError("Relacion no admitida")
-    registro = conexion.execute(
-        f"SELECT activo FROM {tabla} WHERE id = ?", (registro_id,)
-    ).fetchone()
+
     if registro is None:
         raise HTTPException(status_code=404, detail=f"{tabla} no encontrado")
     if not registro["activo"] and registro_id != anterior_id:

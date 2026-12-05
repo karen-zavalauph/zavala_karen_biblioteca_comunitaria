@@ -10,3 +10,7 @@ class AutorRepositorio(RepositorioBase):
         "nombre_autor": "nombre_autor",
     }
 
+    def obtener_estado(self, registro_id):
+        return self.conexion.execute(
+            "SELECT activo FROM Autor WHERE id = ?", (registro_id,)
+        ).fetchone()

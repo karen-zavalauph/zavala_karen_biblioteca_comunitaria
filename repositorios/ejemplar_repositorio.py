@@ -11,3 +11,8 @@ class EjemplarRepositorio(RepositorioBase):
         "codigo": "codigo",
         "estado": "estado",
     }
+
+    def obtener_estado_libro(self, registro_id):
+        return self.conexion.execute(
+            "SELECT activo FROM Libro WHERE id = ?", (registro_id,)
+        ).fetchone()
