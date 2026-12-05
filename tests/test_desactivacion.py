@@ -11,7 +11,7 @@ from repositorios.autor_repositorio import AutorRepositorio
 from repositorios.libro_repositorio import LibroRepositorio
 from repositorios.ejemplar_repositorio import EjemplarRepositorio
 from repositorios.lector_repositorio import LectorRepositorio
-from repositorios.relaciones import validar_relacion_activa
+from service.validaciones import validar_relacion_activa
 from routers.prestamos import crear_prestamo
 from esquemas import PrestamoEntrada
 from fastapi import HTTPException
