@@ -9,12 +9,14 @@ from database import get_db
 from repositorios.autor_repositorio import AutorRepositorio
 from esquemas import AutorEntrada, AutorRespuesta
 
+from service.autores_service import AutorService
+
 router = APIRouter(prefix="/autores", tags=["Autores"])
 
 
 @router.get("/", response_model=list[AutorRespuesta])
 def listar_autor(conexion: sqlite3.Connection= Depends(get_db)):
-    return AutorRepositorio(conexion).listar()
+    return AutorService.listar_autor(conexion=conexion)
 
 
 
@@ -23,10 +25,7 @@ def obtener_autor(
     autor_id:int,
     conexion: sqlite3.Connection= Depends(get_db),
 ):
-    autor= AutorRepositorio(conexion).obtener(autor_id)
-    if autor is None:
-        raise HTTPException(status_code=404, detail="Autor no encontrado")
-    return autor
+    return AutorService.obtener_autor(autor_id, conexion=conexion)
 
 
 
@@ -41,8 +40,7 @@ def crear_autor(
     datos:AutorEntrada,
     conexion: sqlite3.Connection=Depends(get_db),
 ):
-    autor=AutorEntrada(**datos.model_dump())
-    return AutorRepositorio(conexion).crear(autor)
+    return AutorService.crear_autor(datos, conexion=conexion)
 
 
 
@@ -52,11 +50,7 @@ def actualizar_autor(
     datos: AutorEntrada,
     conexion: sqlite3.Connection=Depends(get_db),
 ):
-    autor= AutorEntrada(**datos.model_dump())
-    actualizado= AutorRepositorio(conexion).actualizar(autor_id, autor)
-    if actualizado is None:
-        raise HTTPException(status_code=404, detail="Autor no encontrado")
-    return actualizado
+    return AutorService.actualizar_autor(autor_id, datos, conexion=conexion)
 
 
 @router.delete("/{autor_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -64,18 +58,7 @@ def eliminar_autor(
     autor_id: int,
     conexion:sqlite3.Connection=Depends(get_db),
 ):
-    try:
-        eliminado= AutorRepositorio(conexion).eliminar(autor_id)
-    except ValueError as error:
-        raise HTTPException(status_code=409, detail=str(error))
-    except sqlite3.IntegrityError:
-        raise HTTPException(
-            status_code=409,
-            detail="No se puede eliminar el autor porque tiene libros asociados",
-        )
-    if not eliminado:
-        raise HTTPException(status_code=404, detail="Autor no encontrado")
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    return AutorService.eliminar_autor(autor_id, conexion=conexion)
 
 @router.patch("/{autor_id}/estado", response_model=AutorRespuesta)
 def cambiar_estado_autor(
@@ -83,10 +66,4 @@ def cambiar_estado_autor(
     datos: EstadoEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    try:
-        registro = AutorRepositorio(conexion).cambiar_estado(autor_id, datos.activo)
-    except ValueError as error:
-        raise HTTPException(status_code=409, detail=str(error))
-    if registro is None:
-        raise HTTPException(status_code=404, detail="Autor no encontrado")
-    return registro
+    return AutorService.cambiar_estado_autor(autor_id, datos, conexion=conexion)

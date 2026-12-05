@@ -11,12 +11,14 @@ from repositorios.lector_repositorio import LectorRepositorio
 from esquemas import LectorEntrada, LectorRespuesta
 
 
+from service.lectores_service import LectorService
+
 router = APIRouter(prefix="/lectores", tags=["Lectores"])
 
 
 @router.get("/", response_model=list[LectorRespuesta])
 def listar_lectores(conexion: sqlite3.Connection = Depends(get_db)):
-    return LectorRepositorio(conexion).listar()
+    return LectorService.listar_lectores(conexion=conexion)
 
 
 @router.get("/{lector_id}", response_model=LectorRespuesta)
@@ -24,10 +26,7 @@ def obtener_lector(
     lector_id: int,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    lector = LectorRepositorio(conexion).obtener(lector_id)
-    if lector is None:
-        raise HTTPException(status_code=404, detail="Lector no encontrado")
-    return lector
+    return LectorService.obtener_lector(lector_id, conexion=conexion)
 
 
 @router.post(
@@ -39,14 +38,7 @@ def crear_lector(
     datos: LectorEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    lector = Lector(**datos.model_dump())
-    try:
-        return LectorRepositorio(conexion).crear(lector)
-    except sqlite3.IntegrityError:
-        raise HTTPException(
-            status_code=409,
-            detail="Ya existe un lector con esa identificación",
-        )
+    return LectorService.crear_lector(datos, conexion=conexion)
 
 
 @router.put("/{lector_id}", response_model=LectorRespuesta)
@@ -55,18 +47,7 @@ def actualizar_lector(
     datos: LectorEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    lector = Lector(**datos.model_dump())
-    try:
-        actualizado = LectorRepositorio(conexion).actualizar(lector_id, lector)
-    except sqlite3.IntegrityError:
-        raise HTTPException(
-            status_code=409,
-            detail="Ya existe un lector con esa identificación",
-        )
-
-    if actualizado is None:
-        raise HTTPException(status_code=404, detail="Lector no encontrado")
-    return actualizado
+    return LectorService.actualizar_lector(lector_id, datos, conexion=conexion)
 
 
 @router.delete("/{lector_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -74,19 +55,7 @@ def eliminar_lector(
     lector_id: int,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    try:
-        eliminado = LectorRepositorio(conexion).eliminar(lector_id)
-    except ValueError as error:
-        raise HTTPException(status_code=409, detail=str(error))
-    except sqlite3.IntegrityError:
-        raise HTTPException(
-            status_code=409,
-            detail="No se puede eliminar el lector porque tiene préstamos asociados",
-        )
-
-    if not eliminado:
-        raise HTTPException(status_code=404, detail="Lector no encontrado")
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    return LectorService.eliminar_lector(lector_id, conexion=conexion)
 
 @router.patch("/{lector_id}/estado", response_model=LectorRespuesta)
 def cambiar_estado_lector(
@@ -94,10 +63,4 @@ def cambiar_estado_lector(
     datos: EstadoEntrada,
     conexion: sqlite3.Connection = Depends(get_db),
 ):
-    try:
-        registro = LectorRepositorio(conexion).cambiar_estado(lector_id, datos.activo)
-    except ValueError as error:
-        raise HTTPException(status_code=409, detail=str(error))
-    if registro is None:
-        raise HTTPException(status_code=404, detail="Lector no encontrado")
-    return registro
+    return LectorService.cambiar_estado_lector(lector_id, datos, conexion=conexion)
