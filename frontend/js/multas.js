@@ -26,6 +26,8 @@ export async function cargarMultas() {
         estado.multasCargadas = await respuesta.json();
         mostrarMultas(estado.multasCargadas);
 
+
+
         mensajeMultas.textContent = estado.multasCargadas.length
             ? ""
             : "Todavía no hay multas registradas.";
@@ -43,21 +45,40 @@ export function mostrarMultas(multas) {
     (elemento) => elemento.id === multa.prestamo_id
 );
 
+
+const ejemplar = prestamo
+    ? estado.ejemplaresCargados.find(
+        elemento => elemento.id === prestamo.ejemplar_id
+    )
+    : null;
+
+const libro = ejemplar
+    ? estado.librosCargados.find(
+        elemento => elemento.id === ejemplar.libro_id
+    )
+    : null;
+
+const nombreEjemplar = ejemplar
+    ? `${libro?.titulo || `Libro ${ejemplar.libro_id}`} (${ejemplar.codigo})`
+    : `Ejemplar del préstamo ${multa.prestamo_id}`;
+
+    
 const lector = prestamo
     ? estado.lectoresCargados.find(
         (elemento) => elemento.id === prestamo.lector_id
     )
     : null;
 
+
     
         const fila = document.createElement("tr");
         const estadoPago = multa.pagada === "si" ? "Sí" : "No";
 
         [
-            lector ? lector.nombre : "Lector no encontrado",
-            multa.prestamo_id,
-            `L ${Number(multa.monto).toFixed(2)}`,
-            estadoPago
+         lector ? lector.nombre : "Lector no encontrado",
+          nombreEjemplar,
+         `L ${Number(multa.monto).toFixed(2)}`,
+         estadoPago
         ].forEach((valor) => {
             const celda = document.createElement("td");
             celda.textContent = valor;

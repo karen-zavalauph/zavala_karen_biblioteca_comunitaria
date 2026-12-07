@@ -46,6 +46,15 @@
                     <div><span id="kpi-lectores">—</span><p>Lectores activos</p></div>
                     <div><span id="kpi-prestamos-activos">—</span><p>Préstamos en curso</p></div>
                 </div>
+
+                <section class="panel-estadistica panel-libros-top">
+    <header>
+        <h3>Los 10 libros más prestados</h3>
+        <p>Ordenados por cantidad de préstamos registrados</p>
+    </header>
+    <ol id="lista-libros-mas-prestados"></ol>
+</section>
+
                 <div class="rejilla-estadisticas">
                     <article class="panel-estadistica"><header><h3>Disponibilidad del catálogo</h3><p>Distribución de los ejemplares activos</p></header><div id="grafica-disponibilidad" class="contenido-dona"></div></article>
                     <article class="panel-estadistica"><header><h3>Movimiento de préstamos</h3><p>Registros de los últimos seis meses</p></header><div id="grafica-prestamos" class="contenido-barras"></div></article>
@@ -254,7 +263,7 @@
             <thead>
                 <tr>
                     <th scope="col">Lector</th>
-                    <th scope="col">Préstamo ID</th>
+                    <th scope="col">Ejemplar</th>
                     <th scope="col">Monto</th>
                     <th scope="col">Pagada</th>
                     <th scope="col">Acciones</th>
