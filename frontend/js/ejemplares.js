@@ -13,7 +13,19 @@ const gestor = crearCrud({
     puedeEditar: registro => registro.estado !== "prestado",
     etiqueta: registro => registro.codigo,
     busqueda: registro => registro.codigo,
-    columnas: registro => [registro.id, estado.librosCargados.find(libro => libro.id === registro.libro_id)?.titulo || registro.libro_id, registro.codigo, registro.estado]
+    columnas: registro => {
+    const libro = estado.librosCargados.find(
+        elemento => elemento.id === registro.libro_id
+    );
+
+    return [
+        registro.id,
+        libro?.titulo || `Libro ${registro.libro_id}`,
+        libro?.editorial || "Sin editorial",
+        registro.codigo,
+        registro.estado
+    ];
+}
 });
 
 export const cargarEjemplares = gestor.cargar;

@@ -1,6 +1,7 @@
 /* Barra superior solicitada: morado institucional y seleccion amarilla. */
 .pagina-dashboard .menu-superior {
     position: sticky;
+    z-index: 1000;
     inset: auto;
     top: 0;
     width: 100%;
