@@ -4,6 +4,33 @@ import { mostrarDona, mostrarBarras, mostrarCategorias } from "./graficas.js";
 
 let ultimaCarga = 0;
 
+
+function mostrarLibrosMasPrestados(libros) {
+    const lista = document.getElementById("lista-libros-mas-prestados");
+    lista.replaceChildren();
+
+    if (libros.length === 0) {
+        const aviso = document.createElement("li");
+        aviso.textContent = "Todavía no hay préstamos registrados.";
+        lista.appendChild(aviso);
+        return;
+    }
+
+    for (const libro of libros) {
+        const fila = document.createElement("li");
+        const titulo = document.createElement("span");
+        const cantidad = document.createElement("strong");
+
+        titulo.textContent = libro.titulo;
+        cantidad.textContent =
+            `${libro.cantidad} ${libro.cantidad === 1 ? "préstamo" : "préstamos"}`;
+
+        fila.append(titulo, cantidad);
+        lista.appendChild(fila);
+    }
+}
+
+
 export async function cargarIndicadores() {
     const carga = ++ultimaCarga;
     const mensaje = document.getElementById("mensaje-inicio");
@@ -13,6 +40,7 @@ export async function cargarIndicadores() {
         );
         if (carga !== ultimaCarga) return;
         const resumen = resumirBiblioteca({ libros, ejemplares, lectores, prestamos, multas });
+        mostrarLibrosMasPrestados(resumen.librosMasPrestados);
         document.getElementById("kpi-libros").textContent = resumen.libros;
         document.getElementById("kpi-ejemplares-disponibles").textContent = resumen.disponibilidad[0].valor;
         document.getElementById("kpi-lectores").textContent = resumen.lectores;

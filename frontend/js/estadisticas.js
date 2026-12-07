@@ -24,6 +24,39 @@ export function resumirBiblioteca(datos, fecha = new Date()) {
     }
     const prestamosActivos = datos.prestamos.filter(prestamo => !prestamo.fecha_devolucion);
     const hoy = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
+
+
+    const ejemplaresPorId = new Map(
+    datos.ejemplares.map(ejemplar => [ejemplar.id, ejemplar])
+);
+const librosPorId = new Map(
+    datos.libros.map(libro => [libro.id, libro])
+);
+const prestamosPorLibro = new Map();
+
+for (const prestamo of datos.prestamos) {
+    const ejemplar = ejemplaresPorId.get(prestamo.ejemplar_id);
+    const libro = ejemplar ? librosPorId.get(ejemplar.libro_id) : null;
+
+    if (!libro) continue;
+
+    const actual = prestamosPorLibro.get(libro.id) || {
+        id: libro.id,
+        titulo: libro.titulo,
+        cantidad: 0
+    };
+
+    actual.cantidad += 1;
+    prestamosPorLibro.set(libro.id, actual);
+}
+
+const librosMasPrestados = [...prestamosPorLibro.values()]
+    .sort((a, b) =>
+        b.cantidad - a.cantidad ||
+        a.titulo.localeCompare(b.titulo, "es")
+    )
+    .slice(0, 10);
+
     return {
         libros: libros.length,
         lectores: datos.lectores.filter(lector => lector.activo).length,
@@ -36,6 +69,7 @@ export function resumirBiblioteca(datos, fecha = new Date()) {
         devueltos: datos.prestamos.filter(prestamo => prestamo.fecha_devolucion).length,
         vencidos: prestamosActivos.filter(prestamo => prestamo.fecha_limite < hoy).length,
         multasPendientes: datos.multas.filter(multa => multa.pagada === "no").reduce((suma, multa) => suma + Number(multa.monto), 0),
-        multasPagadas: datos.multas.filter(multa => multa.pagada === "si").reduce((suma, multa) => suma + Number(multa.monto), 0)
+        multasPagadas: datos.multas.filter(multa => multa.pagada === "si").reduce((suma, multa) => suma + Number(multa.monto), 0),
+        librosMasPrestados,
     };
 }

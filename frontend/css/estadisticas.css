@@ -60,3 +60,31 @@
     .portada-inicio > div { padding: 28px; }
     .barras-mensuales { gap: 10px; }
 }
+
+
+
+.panel-libros-top {
+    margin-bottom: 24px;
+}
+
+#lista-libros-mas-prestados {
+    margin: 0;
+    padding-left: 28px;
+}
+
+#lista-libros-mas-prestados li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--borde);
+}
+
+#lista-libros-mas-prestados li:last-child {
+    border-bottom: 0;
+}
+
+#lista-libros-mas-prestados strong {
+    color: var(--morado);
+    white-space: nowrap;
+}
