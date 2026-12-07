@@ -15,3 +15,13 @@ td button[class^="eliminar-"]:hover { background: #fcf0f2; border-color: #dcb4be
 #ejemplares table, #lectores table, #multas table { min-width: 650px; }
 #prestamos table { min-width: 960px; }
 @media (max-width: 560px) { td, th { padding: 14px 16px; } #autores table { min-width: 450px; } td button { min-height: 44px; } }
+
+
+
+#prestamos .fila-mes-prestamos td {
+    padding: 13px 20px;
+    background: #e9e6f1;
+    color: #493d70;
+    font-weight: 700;
+    border-bottom: 1px solid var(--borde);
+}

@@ -38,7 +38,39 @@ export async function cargarPrestamos() {
 export function mostrarPrestamos(prestamos) {
     tablaPrestamos.replaceChildren();
 
-    prestamos.forEach((prestamo) => {
+   const prestamosOrdenados = [...prestamos].sort(
+    (a, b) =>
+        b.fecha_prestamo.localeCompare(a.fecha_prestamo) ||
+        b.id - a.id
+);
+
+let mesAnterior = null;
+
+prestamosOrdenados.forEach((prestamo) => {
+    const mesActual = prestamo.fecha_prestamo.slice(0, 7);
+
+    if (mesActual !== mesAnterior) {
+        const fechaMes = new Date(`${mesActual}-01T12:00:00`);
+        const nombreMes = new Intl.DateTimeFormat("es-HN", {
+            month: "long",
+            year: "numeric"
+        }).format(fechaMes);
+
+        const filaMes = document.createElement("tr");
+        filaMes.classList.add("fila-mes-prestamos");
+
+        const celdaMes = document.createElement("td");
+        celdaMes.colSpan = 7;
+        celdaMes.textContent =
+            nombreMes.charAt(0).toLocaleUpperCase("es-HN") +
+            nombreMes.slice(1);
+
+        filaMes.appendChild(celdaMes);
+        tablaPrestamos.appendChild(filaMes);
+
+        mesAnterior = mesActual;
+    }
+    
         const ejemplar = estado.ejemplaresCargados.find(
             (elemento) => elemento.id === prestamo.ejemplar_id
         );
