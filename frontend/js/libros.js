@@ -31,3 +31,28 @@ export const cargarLibros = gestor.cargar;
 export const mostrarLibros = gestor.mostrar;
 
 export const cargarAutoresEnSelector = actualizarSelectores;
+
+
+
+const campoTituloLibro = document.getElementById("libro-titulo");
+const selectorAutorLibro = document.getElementById("libro-autor");
+const enlaceOpenLibrary = document.getElementById("enlace-openlibrary");
+
+function actualizarEnlaceOpenLibrary() {
+    const url = new URL("https://openlibrary.org/search");
+    const titulo = campoTituloLibro.value.trim();
+    const autor = selectorAutorLibro.selectedOptions[0]?.textContent.trim();
+
+    if (titulo) {
+        url.searchParams.set("title", titulo);
+    }
+
+    if (selectorAutorLibro.value && autor) {
+        url.searchParams.set("author", autor);
+    }
+
+    enlaceOpenLibrary.href = url.toString();
+}
+
+campoTituloLibro.addEventListener("input", actualizarEnlaceOpenLibrary);
+selectorAutorLibro.addEventListener("change", actualizarEnlaceOpenLibrary);
