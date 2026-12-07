@@ -219,12 +219,36 @@ ejemplares
 }
 
 document.getElementById("buscar-prestamo").addEventListener("input", (evento) => {
-    const busqueda = evento.target.value.trim().toLocaleLowerCase();
+    const busqueda = evento.target.value.trim().toLocaleLowerCase("es-HN");
 
-    const filtrados = estado.prestamosCargados.filter((prestamo) =>
-        String(prestamo.lector_id).includes(busqueda) ||
-        String(prestamo.ejemplar_id).includes(busqueda)
-    );
+    const filtrados = estado.prestamosCargados.filter((prestamo) => {
+        const ejemplar = estado.ejemplaresCargados.find(
+            item => item.id === prestamo.ejemplar_id
+        );
+        const libro = ejemplar
+            ? estado.librosCargados.find(item => item.id === ejemplar.libro_id)
+            : null;
+        const lector = estado.lectoresCargados.find(
+            item => item.id === prestamo.lector_id
+        );
+
+        const fecha = new Date(`${prestamo.fecha_prestamo}T12:00:00`);
+        const nombreMes = new Intl.DateTimeFormat("es-HN", {
+            month: "long",
+            year: "numeric"
+        }).format(fecha);
+
+        const datosBusqueda = [
+            lector?.nombre || "",
+            lector?.identificacion || "",
+            libro?.titulo || "",
+            ejemplar?.codigo || "",
+            nombreMes,
+            prestamo.fecha_prestamo.slice(0, 7)
+        ].join(" ").toLocaleLowerCase("es-HN");
+
+        return datosBusqueda.includes(busqueda);
+    });
 
     mostrarPrestamos(filtrados);
 

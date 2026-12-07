@@ -143,8 +143,8 @@
     <div class="acciones-modulo"><button type="button" data-nuevo="ejemplar"><span aria-hidden="true">+</span> Nuevo ejemplar</button></div>
 
     <div class="barra-listado"><div class="busqueda-ejemplares">
-        <label for="buscar-ejemplar">Buscar ejemplar por código</label>
-        <input id="buscar-ejemplar" type="search" placeholder="Escribe el código">
+        <label for="buscar-ejemplar">Buscar ejemplar por libro o código</label>
+<input id="buscar-ejemplar" type="search" placeholder="Escribe el título o el código">
     </div><div class="filtro-estado"><label for="filtrar-ejemplar">Estado del registro</label><select id="filtrar-ejemplar"><option value="activos">Activos</option><option value="inactivos">Inactivos</option><option value="todos">Todos</option></select></div></div>
 
     <p id="mensaje-ejemplares" role="status"></p>
@@ -210,7 +210,7 @@
         <input
             id="buscar-prestamo"
             type="search"
-            placeholder="Busca por ID de lector o ejemplar"
+            placeholder="Busca por lector, libro, código o mes"
         >
     </div>
 
@@ -272,7 +272,7 @@
         <input
             id="buscar-multa"
             type="search"
-            placeholder="ID del préstamo o estado de pago"
+            placeholder="Busca por lector, libro o estado de pago"
         >
     </div>
 

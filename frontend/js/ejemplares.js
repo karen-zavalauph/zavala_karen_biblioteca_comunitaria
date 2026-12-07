@@ -25,7 +25,10 @@ const gestor = crearCrud({
     ],
     puedeEditar: registro => registro.estado !== "prestado",
     etiqueta: registro => registro.codigo,
-    busqueda: registro => registro.codigo,
+    busqueda: registro => {
+    const libro = obtenerLibro(registro);
+    return `${libro?.titulo || ""} ${registro.codigo}`;
+},
     agruparPor: obtenerCategoria,
 ordenar: (a, b) => {
     const libroA = obtenerLibro(a);

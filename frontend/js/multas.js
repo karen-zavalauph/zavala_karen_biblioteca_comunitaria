@@ -104,14 +104,47 @@ fila.appendChild(celdaAcciones);
 }
 
 document.getElementById("buscar-multa").addEventListener("input", (evento) => {
-    const busqueda = evento.target.value.trim().toLocaleLowerCase();
+    const normalizar = texto =>
+        String(texto)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("es-HN");
+
+    const busqueda = normalizar(evento.target.value.trim());
 
     const filtradas = estado.multasCargadas.filter((multa) => {
-        const estado = multa.pagada === "si" ? "pagada" : "pendiente";
+        const prestamo = estado.prestamosCargados.find(
+            item => item.id === multa.prestamo_id
+        );
+        const ejemplar = prestamo
+            ? estado.ejemplaresCargados.find(
+                item => item.id === prestamo.ejemplar_id
+            )
+            : null;
+        const libro = ejemplar
+            ? estado.librosCargados.find(
+                item => item.id === ejemplar.libro_id
+            )
+            : null;
+        const lector = prestamo
+            ? estado.lectoresCargados.find(
+                item => item.id === prestamo.lector_id
+            )
+            : null;
 
-        return String(multa.prestamo_id).includes(busqueda) ||
-            estado.includes(busqueda) ||
-            multa.pagada.includes(busqueda);
+        const estadoPago = multa.pagada === "si"
+            ? "si pagada"
+            : "no pendiente";
+
+        const datosBusqueda = [
+            lector?.nombre || "",
+            lector?.identificacion || "",
+            libro?.titulo || "",
+            ejemplar?.codigo || "",
+            estadoPago
+        ].join(" ");
+
+        return normalizar(datosBusqueda).includes(busqueda);
     });
 
     mostrarMultas(filtradas);
