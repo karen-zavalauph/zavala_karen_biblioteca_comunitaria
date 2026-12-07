@@ -19,6 +19,14 @@ def listar_prestamos(conexion: sqlite3.Connection = Depends(get_db)):
     return PrestamoService.listar_prestamos(conexion=conexion)
 
 
+
+@router.get("/atrasados", tags=["Reportes"])
+def listar_prestamos_atrasados(
+    conexion: sqlite3.Connection = Depends(get_db),
+):
+    return PrestamoService.listar_prestamos_atrasados(conexion=conexion)
+
+
 @router.get("/{prestamo_id}", response_model=PrestamoRespuesta)
 def obtener_prestamo(
     prestamo_id: int,
@@ -62,11 +70,6 @@ def eliminar_prestamo(
 
 
 
-@router.get("/atrasados", tags=["Reportes"])
-def listar_prestamos_atrasados(
-    conexion: sqlite3.Connection = Depends(get_db),
-):
-    return PrestamoService.listar_prestamos_atrasados(conexion=conexion)
 
 
 @router.get("/mas-prestados", tags=["Reportes"])

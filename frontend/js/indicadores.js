@@ -76,17 +76,52 @@ function mostrarMultasPendientes(multas, prestamos, ejemplares, libros, lectores
 }
 
 
+
+function mostrarPrestamosAtrasados(atrasados) {
+    const lista = document.getElementById("lista-prestamos-atrasados");
+    lista.replaceChildren();
+
+    if (atrasados.length === 0) {
+        const aviso = document.createElement("li");
+        aviso.textContent = "No hay préstamos atrasados.";
+        lista.appendChild(aviso);
+        return;
+    }
+
+    for (const prestamo of atrasados) {
+        const fila = document.createElement("li");
+        const detalle = document.createElement("span");
+        const atraso = document.createElement("strong");
+
+        detalle.textContent =
+            `${prestamo.lector} — ${prestamo.libro} (${prestamo.codigo_ejemplar})`;
+        atraso.textContent =
+            `${prestamo.dias_atraso} días de atraso · venció ${prestamo.fecha_limite}`;
+
+        fila.append(detalle, atraso);
+        lista.appendChild(fila);
+    }
+}
+
+
 export async function cargarIndicadores() {
     const carga = ++ultimaCarga;
     const mensaje = document.getElementById("mensaje-inicio");
     try {
-        const [libros, ejemplares, lectores, prestamos, multas] = await Promise.all(
-            ["libros", "ejemplares", "lectores", "prestamos", "multas"].map(recurso => solicitar(`/${recurso}/`))
-        );
+        const [libros, ejemplares, lectores, prestamos, multas, atrasados] =
+    await Promise.all([
+        solicitar("/libros/"),
+        solicitar("/ejemplares/"),
+        solicitar("/lectores/"),
+        solicitar("/prestamos/"),
+        solicitar("/multas/"),
+        solicitar("/prestamos/atrasados")
+    ]);
         if (carga !== ultimaCarga) return;
         const resumen = resumirBiblioteca({ libros, ejemplares, lectores, prestamos, multas });
         mostrarLibrosMasPrestados(resumen.librosMasPrestados);
         mostrarMultasPendientes(multas, prestamos, ejemplares, libros, lectores);
+        mostrarPrestamosAtrasados(atrasados);
         document.getElementById("kpi-libros").textContent = resumen.libros;
         document.getElementById("kpi-ejemplares-disponibles").textContent = resumen.disponibilidad[0].valor;
         document.getElementById("kpi-lectores").textContent = resumen.lectores;
