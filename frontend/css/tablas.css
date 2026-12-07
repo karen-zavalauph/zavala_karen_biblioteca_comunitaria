@@ -25,3 +25,12 @@ td button[class^="eliminar-"]:hover { background: #fcf0f2; border-color: #dcb4be
     font-weight: 700;
     border-bottom: 1px solid var(--borde);
 }
+
+
+#libros .fila-grupo-categoria td {
+    padding: 12px 20px;
+    background: #eeebf7;
+    color: #403273;
+    font-weight: 700;
+    border-bottom: 1px solid var(--borde);
+}

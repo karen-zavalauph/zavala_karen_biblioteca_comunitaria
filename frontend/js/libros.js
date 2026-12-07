@@ -16,6 +16,14 @@ const gestor = crearCrud({
     ],
     etiqueta: registro => registro.titulo,
     busqueda: registro => `${registro.titulo} ${registro.isbn}`,
+    agruparPor: libro => libro.categoria || "Sin categoría",
+ordenar: (a, b) =>
+    (a.categoria || "Sin categoría").localeCompare(
+        b.categoria || "Sin categoría",
+        "es",
+        { sensitivity: "base" }
+    ) ||
+    a.titulo.localeCompare(b.titulo, "es", { sensitivity: "base" }),
     columnas: registro => [registro.id, portadaLibro(registro), registro.titulo, registro.isbn, estado.autoresCargados.find(autor => autor.id === registro.autor_id)?.nombre_autor || registro.autor_id, registro.categoria, registro.anio, registro.editorial]
 });
 

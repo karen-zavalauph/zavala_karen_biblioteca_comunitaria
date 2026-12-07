@@ -24,8 +24,34 @@ export function crearCrud(configuracion) {
             const coincideEstado = filtro.value === "todos" || (filtro.value === "activos" ? registro.activo : !registro.activo);
             return coincideEstado && configuracion.busqueda(registro).toLocaleLowerCase("es").includes(busqueda);
         });
+        if (configuracion.ordenar) {
+    registros.sort(configuracion.ordenar);
+
+    if (configuracion.ordenar) {
+    registros.sort(configuracion.ordenar);
+}
+}
         tabla.replaceChildren();
+        let grupoAnterior = null;
         for (const registro of registros) {
+
+                if (configuracion.agruparPor) {
+        const grupo = configuracion.agruparPor(registro);
+
+        if (grupo !== grupoAnterior) {
+            const filaGrupo = document.createElement("tr");
+            filaGrupo.className = "fila-grupo-categoria";
+
+            const celdaGrupo = document.createElement("td");
+            celdaGrupo.colSpan =
+                tabla.closest("table").querySelectorAll("th").length;
+            celdaGrupo.textContent = grupo;
+
+            filaGrupo.appendChild(celdaGrupo);
+            tabla.appendChild(filaGrupo);
+            grupoAnterior = grupo;
+        }
+    }
             const fila = document.createElement("tr");
             for (const valor of columnas(registro)) {
                 const celda = document.createElement("td");
