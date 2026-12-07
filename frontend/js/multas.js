@@ -147,7 +147,14 @@ document.getElementById("buscar-multa").addEventListener("input", (evento) => {
         return normalizar(datosBusqueda).includes(busqueda);
     });
 
-    mostrarMultas(filtradas);
+    const posicionX = window.scrollX;
+const posicionY = window.scrollY;
+
+mostrarMultas(filtradas);
+
+requestAnimationFrame(() => {
+    window.scrollTo(posicionX, posicionY);
+});
 
     mensajeMultas.textContent = filtradas.length
         ? ""

@@ -121,8 +121,21 @@ export function crearCrud(configuracion) {
     }
 
     document.querySelector(`[data-nuevo="${singular}"]`).addEventListener("click", () => abrir());
-    buscar.addEventListener("input", mostrar);
-    filtro.addEventListener("change", mostrar);
+    
+    function mostrarSinMoverPagina() {
+    const posicionX = window.scrollX;
+    const posicionY = window.scrollY;
+
+    mostrar();
+
+    requestAnimationFrame(() => {
+        window.scrollTo(posicionX, posicionY);
+    });
+}
+
+buscar.addEventListener("input", mostrarSinMoverPagina);
+filtro.addEventListener("change", mostrarSinMoverPagina);
+
     dialogo.addEventListener("close", () => { editando = null; });
 
     formulario.addEventListener("submit", async evento => {

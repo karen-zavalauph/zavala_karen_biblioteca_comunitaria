@@ -250,7 +250,14 @@ document.getElementById("buscar-prestamo").addEventListener("input", (evento) =>
         return datosBusqueda.includes(busqueda);
     });
 
-    mostrarPrestamos(filtrados);
+   const posicionX = window.scrollX;
+const posicionY = window.scrollY;
+
+mostrarPrestamos(filtrados);
+
+requestAnimationFrame(() => {
+    window.scrollTo(posicionX, posicionY);
+});
 
     mensajePrestamos.textContent = filtrados.length
         ? ""

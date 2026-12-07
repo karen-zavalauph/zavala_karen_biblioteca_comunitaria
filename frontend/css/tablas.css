@@ -13,7 +13,30 @@ td button[class^="eliminar-"]:hover { background: #fcf0f2; border-color: #dcb4be
 .portada-libro { display: block; width: 48px; height: 68px; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: 2px 3px 6px #1f17601a; }
 #libros table { min-width: 1060px; }
 #ejemplares table, #lectores table, #multas table { min-width: 650px; }
-#prestamos table { min-width: 960px; }
+
+
+#prestamos table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+#prestamos th,
+#prestamos td {
+    padding: 12px 10px;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+}
+
+#prestamos td:last-child {
+    white-space: normal;
+}
+
+#prestamos td button {
+    max-width: 100%;
+    padding: 6px 8px;
+    white-space: normal;
+}
 @media (max-width: 560px) { td, th { padding: 14px 16px; } #autores table { min-width: 450px; } td button { min-height: 44px; } }
 
 
@@ -51,4 +74,154 @@ td button[class^="eliminar-"]:hover { background: #fcf0f2; border-color: #dcb4be
     color: #403273;
     font-weight: 700;
     border-bottom: 1px solid var(--borde);
+}
+
+
+
+/* Las columnas mantienen su distribución al filtrar filas */
+.seccion-modulo .tabla-contenedor table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Los encabezados y datos pueden ajustarse al ancho de su columna */
+.seccion-modulo .tabla-contenedor th {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.seccion-modulo .tabla-contenedor td {
+    overflow-wrap: anywhere;
+}
+
+/* Mantiene los botones de acciones juntos */
+.seccion-modulo .tabla-contenedor td:last-child {
+    white-space: nowrap;
+}
+
+
+html {
+    overflow-anchor: none;
+}
+
+
+
+#ejemplares table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+#ejemplares th,
+#ejemplares td {
+    padding: 12px 8px;
+    overflow-wrap: anywhere;
+}
+
+#ejemplares td:last-child {
+    white-space: normal;
+}
+
+#ejemplares td button {
+    max-width: 100%;
+    padding: 6px 8px;
+    white-space: normal;
+}
+
+
+/* Reserva espacio para mantener Editar y Desactivar en una fila */
+#ejemplares th:nth-child(2),
+#ejemplares td:nth-child(2) { width: 22%; }
+
+#ejemplares th:nth-child(3),
+#ejemplares td:nth-child(3) { width: 14%; }
+
+#ejemplares th:nth-child(5),
+#ejemplares td:nth-child(5) { width: 12%; }
+
+#ejemplares th:nth-child(6),
+#ejemplares td:nth-child(6) { width: 11%; }
+
+#ejemplares th:nth-child(7),
+#ejemplares td:nth-child(7) { width: 22%; }
+
+#ejemplares td:last-child {
+    white-space: nowrap;
+}
+
+#ejemplares td:last-child button {
+    display: inline-flex;
+    width: auto;
+    max-width: none;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+
+
+#libros table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+/* ID, portada, título, ISBN, autor, categoría, año, editorial, estado, acciones */
+#libros th:nth-child(1), #libros td:nth-child(1) { width: 5%; }
+#libros th:nth-child(2), #libros td:nth-child(2) { width: 7%; }
+#libros th:nth-child(3), #libros td:nth-child(3) { width: 15%; }
+#libros th:nth-child(4), #libros td:nth-child(4) { width: 10%; }
+#libros th:nth-child(5), #libros td:nth-child(5) { width: 11%; }
+#libros th:nth-child(6), #libros td:nth-child(6) { width: 10%; }
+#libros th:nth-child(7), #libros td:nth-child(7) { width: 6%; }
+#libros th:nth-child(8), #libros td:nth-child(8) { width: 8%; }
+#libros th:nth-child(9), #libros td:nth-child(9) { width: 8%; }
+#libros th:nth-child(10), #libros td:nth-child(10) { width: 20%; }
+
+#libros td:last-child {
+    white-space: nowrap;
+}
+
+#libros td:last-child button {
+    display: inline-flex;
+    width: auto;
+    max-width: none;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+
+#libros th:nth-child(3),
+#libros td:nth-child(3) { width: 18%; }
+
+#libros th:nth-child(4),
+#libros td:nth-child(4) { width: 11%; }
+
+#libros th:nth-child(5),
+#libros td:nth-child(5) { width: 13%; }
+
+#libros th:nth-child(8),
+#libros td:nth-child(8) { width: 10%; }
+
+#libros th:nth-child(10),
+#libros td:nth-child(10) { width: 12%; }
+
+#libros td:last-child {
+    white-space: normal;
+}
+
+#libros td:last-child button {
+    display: flex;
+    width: 100%;
+    max-width: 120px;
+    justify-content: center;
+    margin: 4px 0;
+    white-space: normal;
+}
+
+#libros th:nth-child(7),
+#libros td:nth-child(7) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: 0.78rem;
+    padding-left: 6px;
+    padding-right: 6px;
 }
