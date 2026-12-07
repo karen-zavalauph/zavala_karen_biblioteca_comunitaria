@@ -312,7 +312,19 @@
 
             <div>
                 <label for="libro-categoria">Categoría</label>
-                <input id="libro-categoria" name="categoria" type="text" required>
+                <select id="libro-categoria" name="categoria" required>
+    <option value="">Selecciona una categoría</option>
+    <option value="000 - Generalidades">000 — Generalidades</option>
+    <option value="100 - Filosofía y psicología">100 — Filosofía y psicología</option>
+    <option value="200 - Religión">200 — Religión</option>
+    <option value="300 - Ciencias sociales">300 — Ciencias sociales</option>
+    <option value="400 - Lenguas">400 — Lenguas</option>
+    <option value="500 - Ciencias naturales y matemáticas">500 — Ciencias naturales y matemáticas</option>
+    <option value="600 - Tecnología y ciencias aplicadas">600 — Tecnología y ciencias aplicadas</option>
+    <option value="700 - Artes y recreación">700 — Artes y recreación</option>
+    <option value="800 - Literatura">800 — Literatura</option>
+    <option value="900 - Historia y geografía">900 — Historia y geografía</option>
+</select>
             </div>
 
             <div>
@@ -347,7 +359,7 @@
 
             <div>
                 <label for="ejemplar-codigo">Código</label>
-                <input id="ejemplar-codigo" type="text" required>
+                <input id="ejemplar-codigo" type="text" required readonly>
             </div>
 
             <div>

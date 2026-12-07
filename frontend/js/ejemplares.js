@@ -32,3 +32,48 @@ export const cargarEjemplares = gestor.cargar;
 export const mostrarEjemplares = gestor.mostrar;
 
 export const cargarLibrosEnSelector = actualizarSelectores;
+
+function generarCodigoDewey(clase) {
+    const patron = new RegExp(`^${clase}-(\\d+)$`);
+
+    const numerosUsados = estado.ejemplaresCargados
+        .map(ejemplar => String(ejemplar.codigo).match(patron))
+        .filter(coincidencia => coincidencia !== null)
+        .map(coincidencia => Number(coincidencia[1]));
+
+    const siguiente = numerosUsados.length
+        ? Math.max(...numerosUsados) + 1
+        : 1;
+
+    return `${clase}-${String(siguiente).padStart(3, "0")}`;
+}
+
+document
+    .getElementById("ejemplar-libro")
+    .addEventListener("change", evento => {
+        const libro = estado.librosCargados.find(
+            elemento => elemento.id === Number(evento.target.value)
+        );
+
+        const campoCodigo = document.getElementById("ejemplar-codigo");
+        const mensajeFormulario = document.getElementById(
+            "mensaje-formulario-ejemplar"
+        );
+
+        if (!libro) {
+            campoCodigo.value = "";
+            return;
+        }
+
+        const coincidencia = String(libro.categoria).match(/^(\d{3})\s*-/);
+
+        if (!coincidencia) {
+            campoCodigo.value = "";
+            mensajeFormulario.textContent =
+                "Asigna una categoría Dewey al libro antes de crear el ejemplar.";
+            return;
+        }
+
+        campoCodigo.value = generarCodigoDewey(coincidencia[1]);
+        mensajeFormulario.textContent = "";
+    });

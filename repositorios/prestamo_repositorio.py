@@ -48,8 +48,13 @@ class PrestamoRepositorio(RepositorioBase):
         cursor = self.conexion.execute(
             "INSERT INTO Prestamo (ejemplar_id, lector_id, fecha_prestamo, fecha_limite, fecha_devolucion) "
             "VALUES (?, ?, ?, ?, ?)",
-            (prestamo.ejemplar_id, prestamo.lector_id, prestamo.fecha_prestamo.isoformat(),
-             prestamo.fecha_limite.isoformat(), None),
+            (
+    prestamo.ejemplar_id,
+    prestamo.lector_id,
+    prestamo.fecha_prestamo,
+    prestamo.fecha_limite,
+    None,
+),
         )
         self.conexion.execute(
             "UPDATE Ejemplar SET estado = 'prestado' WHERE id = ?", (prestamo.ejemplar_id,)

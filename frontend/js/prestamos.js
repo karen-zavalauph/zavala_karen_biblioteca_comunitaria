@@ -134,43 +134,72 @@ export async function cargarSelectoresPrestamo() {
             }
         };
 
-        const [respuestaEjemplares, respuestaLectores] = await Promise.all([
-            fetch("/ejemplares/", opciones),
-            fetch("/lectores/", opciones)
-        ]);
+        const [
+    respuestaEjemplares,
+    respuestaLectores,
+    respuestaPrestamos
+] = await Promise.all([
+    fetch("/ejemplares/", opciones),
+    fetch("/lectores/", opciones),
+    fetch("/prestamos/", opciones)
+]);
+
 
         if (
             respuestaEjemplares.status === 401 ||
-            respuestaLectores.status === 401
+            respuestaLectores.status === 401 ||
+            respuestaPrestamos.status === 401
         ) {
             sessionStorage.removeItem("access_token");
             window.location.href = "/frontend/login.html";
             return;
         }
 
-        if (!respuestaEjemplares.ok || !respuestaLectores.ok) {
+        if (!respuestaEjemplares.ok || !respuestaLectores.ok || !respuestaPrestamos.ok) {
             throw new Error("No se pudieron cargar los datos de los selectores.");
         }
 
-        const [ejemplares, lectores] = await Promise.all([
-            respuestaEjemplares.json(),
-            respuestaLectores.json()
-        ]);
+        const [ejemplares, lectores, prestamos] = await Promise.all([
+    respuestaEjemplares.json(),
+    respuestaLectores.json(),
+    respuestaPrestamos.json()
+]);
 
-        selectorEjemplarPrestamo.replaceChildren(
-            new Option("Selecciona un ejemplar", "")
+const ejemplaresConPrestamoActivo = new Set(
+    prestamos
+        .filter(prestamo => !prestamo.fecha_devolucion)
+        .map(prestamo => prestamo.ejemplar_id)
+);
+
+selectorEjemplarPrestamo.replaceChildren(
+    new Option("Selecciona un ejemplar", "")
+);
+
+ejemplares
+    .filter(
+        ejemplar =>
+            ejemplar.activo &&
+            ejemplar.estado === "disponible" &&
+            !ejemplaresConPrestamoActivo.has(ejemplar.id) &&
+            estado.librosCargados.some(
+                libro =>
+                    libro.id === ejemplar.libro_id &&
+                    libro.activo
+            )
+    )
+    .forEach(ejemplar => {
+        const libro = estado.librosCargados.find(
+            elemento => elemento.id === ejemplar.libro_id
         );
 
-        ejemplares
-            .filter((ejemplar) => ejemplar.activo && ejemplar.estado === "disponible" && estado.librosCargados.some(libro => libro.id === ejemplar.libro_id && libro.activo))
-            .forEach((ejemplar) => {
-                selectorEjemplarPrestamo.appendChild(
-                    new Option(
-                        `${ejemplar.codigo} (Libro ${ejemplar.libro_id})`,
-                        ejemplar.id
-                    )
-                );
-            });
+        selectorEjemplarPrestamo.appendChild(
+            new Option(
+                `${libro?.titulo || `Libro ${ejemplar.libro_id}`} — ${ejemplar.codigo}`,
+                ejemplar.id
+            )
+        );
+    });
+        
 
         selectorLectorPrestamo.replaceChildren(
             new Option("Selecciona un lector", "")
