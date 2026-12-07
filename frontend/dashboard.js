@@ -18,7 +18,8 @@ async function iniciarPanel() {
         return;
     }
     try {
-        await Promise.all([cargarAutores(), cargarLibros(), cargarLectores()]);
+        await cargarAutores();
+        await Promise.all([cargarLibros(), cargarLectores()]);
         await cargarEjemplares();
         await cargarPrestamos();
         await cargarMultas();
