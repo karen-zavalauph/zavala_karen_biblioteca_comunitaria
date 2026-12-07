@@ -2,6 +2,19 @@ import { crearCrud } from "./crud.js";
 import { estado } from "./contexto.js";
 import { actualizarSelectores } from "./selectores.js";
 
+
+
+function obtenerLibro(ejemplar) {
+    return estado.librosCargados.find(
+        libro => libro.id === ejemplar.libro_id
+    );
+}
+
+function obtenerCategoria(ejemplar) {
+    return obtenerLibro(ejemplar)?.categoria || "Sin categoría";
+}
+
+
 const gestor = crearCrud({
     singular: "ejemplar", plural: "ejemplares", propiedad: "ejemplaresCargados",
     nombre: "ejemplar", nuevo: "Nuevo ejemplar", mensaje: "mensaje-ejemplares",
@@ -13,6 +26,26 @@ const gestor = crearCrud({
     puedeEditar: registro => registro.estado !== "prestado",
     etiqueta: registro => registro.codigo,
     busqueda: registro => registro.codigo,
+    agruparPor: obtenerCategoria,
+ordenar: (a, b) => {
+    const libroA = obtenerLibro(a);
+    const libroB = obtenerLibro(b);
+
+    return obtenerCategoria(a).localeCompare(
+        obtenerCategoria(b),
+        "es",
+        { sensitivity: "base" }
+    ) ||
+    (libroA?.titulo || "").localeCompare(
+        libroB?.titulo || "",
+        "es",
+        { sensitivity: "base" }
+    ) ||
+    String(a.codigo).localeCompare(String(b.codigo), "es", {
+        numeric: true,
+        sensitivity: "base"
+    });
+},
     columnas: registro => {
     const libro = estado.librosCargados.find(
         elemento => elemento.id === registro.libro_id

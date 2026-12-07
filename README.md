@@ -43,6 +43,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 
 
+## Portadas en Ejemplares
+Cada libro registrado muestra la portada de la edición en específico de acuerdo al ISBN. La imagen se obtiene directamente de la base de datos en internet de libros en Open Library:
+https://openlibrary.org/dev/docs/api/covers
+
+Open Library: API de Cubiertas proporciona un método programático para acceder a las portadas de libros y a las fotos de autor disponibles en el Repositorio de Portadas de la Biblioteca Abierta.
+
+
 
 
 
@@ -64,11 +71,7 @@ Dashboard:http://127.0.0.1:8000/frontend/dashboard.html
 
 
 
-Portadas en Ejemplares:
-Cada libro registrado muestra la portada de la edición en específico de acuerdo al ISBN. La imagen se obtiene directamente de la base de datos en internet de libros en Open Library:
-https://openlibrary.org/dev/docs/api/covers
 
-Open Library: API de Cubiertas proporciona un método programático para acceder a las portadas de libros y a las fotos de autor disponibles en el Repositorio de Portadas de la Biblioteca Abierta.
 
 
 
