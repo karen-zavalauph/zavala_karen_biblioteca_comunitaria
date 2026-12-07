@@ -88,3 +88,14 @@
     color: var(--morado);
     white-space: nowrap;
 }
+
+
+
+#lista-libros-mas-prestados li,
+#lista-multas-pendientes li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--borde);
+}

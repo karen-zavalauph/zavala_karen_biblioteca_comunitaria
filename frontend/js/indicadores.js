@@ -31,6 +31,51 @@ function mostrarLibrosMasPrestados(libros) {
 }
 
 
+function mostrarMultasPendientes(multas, prestamos, ejemplares, libros, lectores) {
+    const lista = document.getElementById("lista-multas-pendientes");
+    lista.replaceChildren();
+
+    const pendientes = multas.filter(multa => multa.pagada === "no");
+
+    if (pendientes.length === 0) {
+        const aviso = document.createElement("li");
+        aviso.textContent = "No hay multas pendientes.";
+        lista.appendChild(aviso);
+        return;
+    }
+
+    for (const multa of pendientes) {
+        const prestamo = prestamos.find(item => item.id === multa.prestamo_id);
+        const ejemplar = prestamo
+            ? ejemplares.find(item => item.id === prestamo.ejemplar_id)
+            : null;
+        const libro = ejemplar
+            ? libros.find(item => item.id === ejemplar.libro_id)
+            : null;
+        const lector = prestamo
+            ? lectores.find(item => item.id === prestamo.lector_id)
+            : null;
+
+        const fila = document.createElement("li");
+        const detalle = document.createElement("span");
+        const monto = document.createElement("strong");
+
+        const nombreLibro = libro?.titulo || "Libro no encontrado";
+        const codigo = ejemplar?.codigo ? ` (${ejemplar.codigo})` : "";
+
+        detalle.textContent =
+            `${lector?.nombre || "Lector no encontrado"} — ${nombreLibro}${codigo}`;
+        monto.textContent = new Intl.NumberFormat("es-HN", {
+            style: "currency",
+            currency: "HNL"
+        }).format(Number(multa.monto));
+
+        fila.append(detalle, monto);
+        lista.appendChild(fila);
+    }
+}
+
+
 export async function cargarIndicadores() {
     const carga = ++ultimaCarga;
     const mensaje = document.getElementById("mensaje-inicio");
@@ -41,6 +86,7 @@ export async function cargarIndicadores() {
         if (carga !== ultimaCarga) return;
         const resumen = resumirBiblioteca({ libros, ejemplares, lectores, prestamos, multas });
         mostrarLibrosMasPrestados(resumen.librosMasPrestados);
+        mostrarMultasPendientes(multas, prestamos, ejemplares, libros, lectores);
         document.getElementById("kpi-libros").textContent = resumen.libros;
         document.getElementById("kpi-ejemplares-disponibles").textContent = resumen.disponibilidad[0].valor;
         document.getElementById("kpi-lectores").textContent = resumen.lectores;
