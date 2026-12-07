@@ -477,6 +477,42 @@
         <footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cancelar</button><button type="button" id="aceptar-confirmacion">Desactivar</button></footer>
     </dialog>
 
+
+    <dialog id="modal-pago-multa" class="modal-crud">
+    <form id="formulario-pago-multa" class="formulario-modal">
+        <header class="cabecera-modal">
+            <div>
+                <span class="ceja">BIBLIOTECA COMUNITARIA</span>
+                <h2>Confirmar pago</h2>
+                <p>Indica si se realizó el pago de esta multa.</p>
+            </div>
+            <button
+                type="button"
+                class="cerrar-modal"
+                data-cerrar-pago-multa
+                aria-label="Cerrar ventana"
+            >×</button>
+        </header>
+
+        <div class="campos-modal">
+            <label for="pago-multa-realizado">¿Se realizó el pago?</label>
+            <select id="pago-multa-realizado" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="si">Sí</option>
+                <option value="no">No</option>
+            </select>
+
+            <p id="mensaje-modal-pago-multa" role="status"></p>
+        </div>
+
+        <footer class="pie-modal">
+            <button type="button" class="boton-secundario" data-cerrar-pago-multa>
+                Cancelar
+            </button>
+            <button type="submit">Continuar</button>
+        </footer>
+    </form>
+</dialog>
     <script type="module" src="/frontend/dashboard.js"></script>
 </body>
 </html>

@@ -1,6 +1,15 @@
 import { cargarIndicadores } from "./indicadores.js";
 import { token, tablaMultas, mensajeMultas, estado } from "./contexto.js";
 
+
+const modalPagoMulta = document.getElementById("modal-pago-multa");
+const formularioPagoMulta = document.getElementById("formulario-pago-multa");
+const selectPagoMulta = document.getElementById("pago-multa-realizado");
+const mensajeModalPagoMulta = document.getElementById("mensaje-modal-pago-multa");
+
+let multaSeleccionada = null;
+
+
 export async function cargarMultas() {
     mensajeMultas.textContent = "Cargando multas...";
 
@@ -161,21 +170,45 @@ requestAnimationFrame(() => {
         : "No se encontraron multas que coincidan con la búsqueda.";
 });
 
-tablaMultas.addEventListener("click", async (evento) => {
+tablaMultas.addEventListener("click", (evento) => {
     const boton = evento.target.closest(".pagar-multa");
+    if (!boton) return;
 
-    if (!boton) {
-        return;
-    }
-
-    const multa = estado.multasCargadas.find(
-        (elemento) => elemento.id === Number(boton.dataset.id)
+    multaSeleccionada = estado.multasCargadas.find(
+        multa => multa.id === Number(boton.dataset.id)
     );
 
-    if (!multa) {
+    if (!multaSeleccionada) {
         mensajeMultas.textContent = "No se encontró esa multa.";
         return;
     }
+
+    formularioPagoMulta.reset();
+    mensajeModalPagoMulta.textContent = "";
+    modalPagoMulta.showModal();
+});
+
+document.querySelectorAll("[data-cerrar-pago-multa]").forEach(boton => {
+    boton.addEventListener("click", () => {
+        modalPagoMulta.close();
+        multaSeleccionada = null;
+    });
+});
+
+formularioPagoMulta.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    if (selectPagoMulta.value === "no") {
+        modalPagoMulta.close();
+        multaSeleccionada = null;
+        mensajeMultas.textContent =
+            "No se registró el pago; la multa sigue pendiente.";
+        return;
+    }
+
+    if (selectPagoMulta.value !== "si" || !multaSeleccionada) return;
+
+    const multa = multaSeleccionada;
 
     try {
         const respuesta = await fetch(`/multas/${multa.id}`, {
@@ -207,10 +240,14 @@ tablaMultas.addEventListener("click", async (evento) => {
             );
         }
 
+        modalPagoMulta.close();
+        multaSeleccionada = null;
+
         await cargarMultas();
         await cargarIndicadores();
         mensajeMultas.textContent = "Multa marcada como pagada.";
     } catch (error) {
-        mensajeMultas.textContent = error.message;
+        mensajeModalPagoMulta.textContent = error.message;
     }
+
 });
