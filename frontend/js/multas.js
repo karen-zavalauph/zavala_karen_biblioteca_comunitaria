@@ -6,9 +6,10 @@ const modalPagoMulta = document.getElementById("modal-pago-multa");
 const formularioPagoMulta = document.getElementById("formulario-pago-multa");
 const selectPagoMulta = document.getElementById("pago-multa-realizado");
 const mensajeModalPagoMulta = document.getElementById("mensaje-modal-pago-multa");
+const modalInformacionMulta = document.getElementById("modal-informacion-multa");
+const detalleInformacionMulta = document.getElementById("detalle-informacion-multa");
 
 let multaSeleccionada = null;
-
 
 export async function cargarMultas() {
     mensajeMultas.textContent = "Cargando multas...";
@@ -84,15 +85,31 @@ const lector = prestamo
         const estadoPago = multa.pagada === "si" ? "Sí" : "No";
 
         [
-         lector ? lector.nombre : "Lector no encontrado",
-          nombreEjemplar,
-         `L ${Number(multa.monto).toFixed(2)}`,
-         estadoPago
+            lector ? lector.nombre : "Lector no encontrado",
+            nombreEjemplar
         ].forEach((valor) => {
             const celda = document.createElement("td");
             celda.textContent = valor;
             fila.appendChild(celda);
         });
+
+        [
+            `L ${Number(multa.monto).toFixed(2)}`,
+            estadoPago
+        ].forEach(valor => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+        });
+
+        const celdaInformacion = document.createElement("td");
+        const botonInformacion = document.createElement("button");
+        botonInformacion.type = "button";
+        botonInformacion.textContent = "Ver informaci\u00f3n";
+        botonInformacion.className = "ver-informacion-multa";
+        botonInformacion.dataset.id = multa.id;
+        celdaInformacion.appendChild(botonInformacion);
+        fila.appendChild(celdaInformacion);
 
         const celdaAcciones = document.createElement("td");
 
@@ -150,6 +167,10 @@ document.getElementById("buscar-multa").addEventListener("input", (evento) => {
             lector?.identificacion || "",
             libro?.titulo || "",
             ejemplar?.codigo || "",
+            prestamo?.id || "",
+            prestamo?.fecha_prestamo || "",
+            prestamo?.fecha_limite || "",
+            prestamo?.fecha_devolucion || "pendiente",
             estadoPago
         ].join(" ");
 
@@ -171,6 +192,57 @@ requestAnimationFrame(() => {
 });
 
 tablaMultas.addEventListener("click", (evento) => {
+    const botonInformacion = evento.target.closest(".ver-informacion-multa");
+    if (botonInformacion) {
+        const multa = estado.multasCargadas.find(
+            elemento => elemento.id === Number(botonInformacion.dataset.id)
+        );
+        if (!multa) {
+            mensajeMultas.textContent = "No se encontr\u00f3 esa multa.";
+            return;
+        }
+
+        const prestamo = estado.prestamosCargados.find(
+            elemento => elemento.id === multa.prestamo_id
+        );
+        const ejemplar = prestamo
+            ? estado.ejemplaresCargados.find(elemento => elemento.id === prestamo.ejemplar_id)
+            : null;
+        const libro = ejemplar
+            ? estado.librosCargados.find(elemento => elemento.id === ejemplar.libro_id)
+            : null;
+        const lector = prestamo
+            ? estado.lectoresCargados.find(elemento => elemento.id === prestamo.lector_id)
+            : null;
+        const nombreEjemplar = ejemplar
+            ? `${libro?.titulo || `Libro ${ejemplar.libro_id}`} (${ejemplar.codigo})`
+            : "Ejemplar no encontrado";
+        const datos = [
+            ["Multa", `#${multa.id}`],
+            ["Pr\u00e9stamo", prestamo ? `#${prestamo.id}` : "No encontrado"],
+            ["Lector", lector?.nombre || "No encontrado"],
+            ["Ejemplar / libro", nombreEjemplar],
+            ["Fecha del pr\u00e9stamo", prestamo?.fecha_prestamo || "No disponible"],
+            ["Fecha l\u00edmite", prestamo?.fecha_limite || "No disponible"],
+            ["Fecha de devoluci\u00f3n", prestamo?.fecha_devolucion || "Pendiente"],
+            ["Monto", `L ${Number(multa.monto).toFixed(2)}`],
+            ["Estado de pago", multa.pagada === "si" ? "Pagada" : "Pendiente"]
+        ];
+
+        detalleInformacionMulta.replaceChildren();
+        for (const [etiqueta, valor] of datos) {
+            const bloque = document.createElement("div");
+            const titulo = document.createElement("dt");
+            const texto = document.createElement("dd");
+            titulo.textContent = etiqueta;
+            texto.textContent = valor;
+            bloque.append(titulo, texto);
+            detalleInformacionMulta.appendChild(bloque);
+        }
+        modalInformacionMulta.showModal();
+        return;
+    }
+
     const boton = evento.target.closest(".pagar-multa");
     if (!boton) return;
 

@@ -286,6 +286,7 @@
                     <th scope="col">Ejemplar</th>
                     <th scope="col">Monto</th>
                     <th scope="col">Pagada</th>
+                    <th scope="col">Informaci&#243;n</th>
                     <th scope="col">Acciones</th>
                 </tr>
             </thead>
@@ -522,6 +523,18 @@
             <button type="submit">Continuar</button>
         </footer>
     </form>
+</dialog>
+<dialog id="modal-informacion-multa" class="modal-crud modal-informacion-multa" aria-labelledby="titulo-informacion-multa">
+    <header class="cabecera-modal">
+        <div>
+            <span class="ceja">BIBLIOTECA COMUNITARIA</span>
+            <h2 id="titulo-informacion-multa">Informaci&#243;n del pr&#233;stamo</h2>
+            <p>Datos del pr&#233;stamo relacionado con esta multa.</p>
+        </div>
+        <button type="button" class="cerrar-modal" data-cerrar-modal aria-label="Cerrar ventana">&#215;</button>
+    </header>
+    <div id="detalle-informacion-multa" class="datos-modal-multa"></div>
+    <footer class="pie-modal"><button type="button" class="boton-secundario" data-cerrar-modal>Cerrar</button></footer>
 </dialog>
     <script type="module" src="/frontend/dashboard.js"></script>
 </body>

@@ -2,15 +2,15 @@
     min-height: 100svh;
     display: grid;
     place-items: center;
-    padding: clamp(20px, 4vw, 56px);
+    padding: clamp(18px, 3vw, 40px);
     background: var(--fondo);
 }
 .pagina-login .contenedor {
     display: grid;
     grid-template-columns: .95fr 1.05fr;
     width: 100%;
-    max-width: 1040px;
-    min-height: 620px;
+    max-width: 760px;
+    min-height: 0;
     overflow: hidden;
     border: 1px solid var(--borde);
     border-radius: 16px;
@@ -23,7 +23,7 @@
     flex-direction: column;
     justify-content: space-between;
     isolation: isolate;
-    padding: 40px;
+    padding: 28px;
     background: var(--morado);
     color: white;
 }
@@ -34,35 +34,35 @@
     z-index: -1;
     background: linear-gradient(180deg, #1f1760bf, #1f1760c9 45%, #1f1760f5), url("/frontend/fondo-biblioteca.jpg") center / cover;
 }
-.logo-login { width: 64px; height: 64px; padding: 8px; background: white; border-radius: 5px; }
-.presentacion-texto { padding-top: 64px; }
-.presentacion-texto .ceja { color: var(--amarillo); margin-bottom: 20px; }
-.presentacion-texto h1 { color: white; font-size: 2.875rem; line-height: 1.1; letter-spacing: -.045em; font-weight: 600; }
-.presentacion-texto h1::after { content: ""; display: block; width: 40px; height: 3px; background: var(--amarillo); margin: 26px 0; }
+.logo-login { width: 54px; height: 54px; padding: 7px; background: white; border-radius: 5px; }
+.presentacion-texto { padding-top: 20px; }
+.presentacion-texto .ceja { color: var(--amarillo); margin-bottom: 14px; }
+.presentacion-texto h1 { color: white; font-size: 2.125rem; line-height: 1.1; letter-spacing: -.045em; font-weight: 600; }
+.presentacion-texto h1::after { content: ""; display: block; width: 40px; height: 3px; background: var(--amarillo); margin: 16px 0; }
 .presentacion-texto p { color: #e0dced; font-size: .9375rem; line-height: 1.8; }
-.acceso-login { display: grid; place-items: center; min-width: 0; padding: 48px; }
-.pagina-login .tarjeta { width: 100%; max-width: 360px; }
-.pagina-login .tarjeta > .ceja { color: var(--secundario); margin-bottom: 18px; }
-.pagina-login h2 { font-size: 1.875rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
-.pagina-login .tarjeta > p { color: var(--secundario); margin: 12px 0 30px; }
-.pagina-login label { margin-top: 22px; }
-.pagina-login button { width: 100%; margin-top: 28px; }
+.acceso-login { display: grid; place-items: center; min-width: 0; padding: 28px; }
+.pagina-login .tarjeta { width: 100%; max-width: 300px; }
+.pagina-login .tarjeta > .ceja { color: var(--secundario); margin-bottom: 12px; }
+.pagina-login h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.2; }
+.pagina-login .tarjeta > p { color: var(--secundario); margin: 8px 0 18px; }
+.pagina-login label { margin-top: 13px; }
+.pagina-login button { width: 100%; margin-top: 18px; }
 .pagina-login #mensaje { margin: 18px 0 0; }
 @media (max-width: 760px) {
-    .pagina-login { padding: 20px 14px; }
-    .pagina-login .contenedor { max-width: 480px; min-height: auto; grid-template-columns: 1fr; }
-    .presentacion-login { padding: 26px 30px; }
-    .logo-login { width: 52px; height: 52px; padding: 7px; }
-    .presentacion-texto { padding-top: 30px; }
-    .presentacion-texto .ceja { margin-bottom: 14px; }
-    .presentacion-texto h1 { font-size: 2rem; }
-    .presentacion-texto h1::after { margin: 18px 0 0; }
+    .pagina-login { padding: 16px 12px; }
+    .pagina-login .contenedor { max-width: 440px; min-height: 0; grid-template-columns: 1fr; }
+    .presentacion-login { padding: 20px 24px; }
+    .logo-login { width: 44px; height: 44px; padding: 6px; }
+    .presentacion-texto { padding-top: 18px; }
+    .presentacion-texto .ceja { margin-bottom: 10px; }
+    .presentacion-texto h1 { font-size: 1.75rem; }
+    .presentacion-texto h1::after { margin: 14px 0 0; }
     .presentacion-texto p { display: none; }
-    .acceso-login { padding: 36px 30px 40px; }
-    .pagina-login h2 { font-size: 1.625rem; }
+    .acceso-login { padding: 24px 24px 26px; }
+    .pagina-login h2 { font-size: 1.5rem; }
 }
 @media (max-width: 360px) {
-    .presentacion-login { padding: 24px; }
-    .acceso-login { padding: 30px 24px 34px; }
-    .presentacion-texto h1 { font-size: 1.875rem; }
+    .presentacion-login { padding: 18px; }
+    .acceso-login { padding: 22px 18px 24px; }
+    .presentacion-texto h1 { font-size: 1.625rem; }
 }

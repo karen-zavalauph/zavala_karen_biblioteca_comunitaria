@@ -147,6 +147,19 @@ filtro.addEventListener("change", mostrarSinMoverPagina);
             datos[campo.clave] = campo.numero ? Number(valor) : valor;
         }
         const esEdicion = editando !== null;
+
+        if (configuracion.confirmarDuplicado) {
+            const continuar = await configuracion.confirmarDuplicado({
+                datos,
+                registroActual: editando,
+                registros: estado[propiedad]
+            });
+            if (!continuar) {
+                mensajeFormulario.textContent = "No se realizaron cambios.";
+                return;
+            }
+        }
+
         const ruta = esEdicion ? `/${plural}/${editando.id}` : `/${plural}/`;
         marcarGuardando(dialogo, true);
         mensajeFormulario.textContent = "Guardando...";
